@@ -17,6 +17,7 @@ import { site, work } from "@/lib/data";
 const PILE_MS = 5000; // how long the letters lie in a pile
 const IDLE_MS = 4000; // quiet time needed after a grab before reassembling
 const ASSEMBLE_MS = 900;
+const HOLD_MS = 4000; // how long the finished name stays before falling again
 
 type Item = { el: HTMLElement; body: Matter.Body; w: number; h: number; letter: boolean; target?: { x: number; y: number } };
 
@@ -174,6 +175,16 @@ export default function DropHero() {
             i.body.collisionFilter = { group: -1, category: 2, mask: 0 };
           });
         }
+        // Loop: after the name has been readable for a while, let it fall again.
+        if (phase === "word" && now - phaseStart > HOLD_MS && quiet) {
+          release();
+          items
+            .filter((i) => i.letter)
+            .forEach((i) => {
+              M.Body.setVelocity(i.body, { x: (Math.random() - 0.5) * 6, y: -2 - Math.random() * 3 });
+              M.Body.setAngularVelocity(i.body, (Math.random() - 0.5) * 0.15);
+            });
+        }
         if (phase === "assembling") {
           const t = Math.min(1, (now - phaseStart) / ASSEMBLE_MS);
           const k = ease(t);
@@ -187,6 +198,7 @@ export default function DropHero() {
             });
           if (t >= 1) {
             phase = "word";
+            phaseStart = now;
             items.filter((i) => i.letter).forEach((i) => (i.body.collisionFilter = { group: 0, category: 1, mask: 0xffffffff }));
           }
         }
