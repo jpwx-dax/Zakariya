@@ -22,17 +22,18 @@ type Item = { el: HTMLElement; body: Matter.Body; w: number; h: number; letter: 
 
 export default function DropHero() {
   const box = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<"loading" | "physics" | "static">("loading");
+  const [mode, setMode] = useState<"loading" | "physics" | "phone" | "static">("loading");
   const dragged = useRef(false);
 
   useEffect(() => {
     const small = window.matchMedia("(max-width: 767px)").matches;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setMode(small || calm ? "static" : "physics");
+    setMode(calm ? "static" : small ? "phone" : "physics");
   }, []);
 
   useEffect(() => {
-    if (mode !== "physics" || !box.current) return;
+    if ((mode !== "physics" && mode !== "phone") || !box.current) return;
+    const phone = mode === "phone";
     let stopped = false;
     let cleanup = () => {};
 
@@ -61,7 +62,7 @@ export default function DropHero() {
       const gap = Math.max(4, W * 0.004);
       const total = lw.reduce((a, b) => a + b, 0) + gap * (letters.length - 1);
       let cx = (W - total) / 2;
-      const rowY = H * 0.4;
+      const rowY = phone ? H * 0.62 : H * 0.4;
 
       letters.forEach((el, i) => {
         const w = el.offsetWidth;
@@ -94,15 +95,6 @@ export default function DropHero() {
       M.Composite.add(engine.world, items.map((i) => i.body));
       items.forEach((i) => (i.el.style.visibility = "visible"));
 
-      // Mouse: grab and throw. Keep page scrolling working.
-      const mouse = M.Mouse.create(root);
-      const m = mouse as unknown as { element: HTMLElement; mousewheel: EventListener };
-      m.element.removeEventListener("wheel", m.mousewheel);
-      m.element.removeEventListener("mousewheel", m.mousewheel);
-      m.element.removeEventListener("DOMMouseScroll", m.mousewheel);
-      const mc = M.MouseConstraint.create(engine, { mouse, constraint: { stiffness: 0.2 } as Matter.IConstraintDefinition });
-      M.Composite.add(engine.world, mc);
-
       let phase: "pile" | "assembling" | "word" = "pile";
       let phaseStart = performance.now();
       let lastTouch = 0;
@@ -115,14 +107,27 @@ export default function DropHero() {
         phaseStart = performance.now();
       };
 
+      let mouse: Matter.Mouse | null = null;
+      let onDown: (e: PointerEvent) => void = () => {};
+      let onMove: (e: PointerEvent) => void = () => {};
+      if (!phone) {
+      // Mouse: grab and throw. Keep page scrolling working.
+      mouse = M.Mouse.create(root);
+      const m = mouse as unknown as { element: HTMLElement; mousewheel: EventListener };
+      m.element.removeEventListener("wheel", m.mousewheel);
+      m.element.removeEventListener("mousewheel", m.mousewheel);
+      m.element.removeEventListener("DOMMouseScroll", m.mousewheel);
+      const mc = M.MouseConstraint.create(engine, { mouse, constraint: { stiffness: 0.2 } as Matter.IConstraintDefinition });
+      M.Composite.add(engine.world, mc);
+
       // Native listeners decide "click or drag" instantly (Matter's own events
       // only fire on the next physics step, which is too late for a click).
-      const onDown = (e: PointerEvent) => {
+      onDown = (e: PointerEvent) => {
         downAt = { x: e.clientX, y: e.clientY };
         dragged.current = false;
         lastTouch = performance.now();
       };
-      const onMove = (e: PointerEvent) => {
+      onMove = (e: PointerEvent) => {
         if (e.buttons & 1 && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6) {
           dragged.current = true;
           lastTouch = performance.now();
@@ -134,12 +139,13 @@ export default function DropHero() {
       M.Events.on(mc, "mousedown", () => {
         // Grabbing the finished word knocks it down again.
         if (phase !== "pile") {
-          const hit = M.Query.point(items.filter((i) => i.letter).map((i) => i.body), mouse.position);
+          const hit = M.Query.point(items.filter((i) => i.letter).map((i) => i.body), mouse!.position);
           if (hit.length) release();
         }
       });
       M.Events.on(mc, "mouseup", () => (lastTouch = performance.now()));
 
+      }
       const onShake = () => {
         release();
         items.forEach((i) =>
@@ -157,7 +163,7 @@ export default function DropHero() {
         last = now;
         M.Engine.update(engine, dt);
 
-        const quiet = now - lastTouch > IDLE_MS && mouse.button !== 0;
+        const quiet = now - lastTouch > IDLE_MS && (!mouse || mouse.button !== 0);
         if (phase === "pile" && now - phaseStart > PILE_MS && quiet) {
           phase = "assembling";
           phaseStart = now;
@@ -191,7 +197,7 @@ export default function DropHero() {
         window.removeEventListener("drop:shake", onShake);
         root.removeEventListener("pointerdown", onDown, true);
         root.removeEventListener("pointermove", onMove, true);
-        M.Mouse.clearSourceEvents(mouse);
+        if (mouse) M.Mouse.clearSourceEvents(mouse);
         M.Engine.clear(engine);
       };
     })();
@@ -215,6 +221,33 @@ export default function DropHero() {
   }, [mode]);
 
   const letters = site.dropWord.split("");
+
+  if (mode === "phone") {
+    return (
+      <section className="px-5 pb-12 pt-20">
+        <h1 className="sr-only">{site.name}</h1>
+        <div ref={box} className="pointer-events-none relative -mx-5 h-[42svh] min-h-[260px] overflow-hidden">
+          {letters.map((l, i) => (
+            <div
+              key={i}
+              data-letter
+              aria-hidden="true"
+              className="absolute left-0 top-0 font-display text-[17vw] font-extrabold leading-none text-lime"
+              style={{ visibility: "hidden" }}
+            >
+              {l}
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-lg text-white/85">{site.tagline}</p>
+        <div className="mt-8 grid grid-cols-2 gap-3">
+          {work.map((c, i) => (
+            <Card key={c.slug} c={c} i={i} />
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   if (mode === "static") {
     return (
