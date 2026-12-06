@@ -1,39 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Fraunces, Inter } from "next/font/google";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/inter";
+import "@fontsource/fraunces/400.css";
+import "@fontsource/fraunces/400-italic.css";
 import "./globals.css";
 import { site } from "@/lib/data";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-  weight: ["400", "600", "700", "800"],
-});
-
-const serif = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-  style: ["italic", "normal"],
-  weight: ["400", "500"],
-});
-
-const sans = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const siteUrl = "https://zakariyasayed.com";
+const siteUrl = "https://jpwx-dax.github.io/Zakariya";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Zakariya Sayed — Digital Marketing & Business Operations",
+    default: "Zakariya Sayed — Brand & Digital Marketing Manager",
     template: "%s — Zakariya Sayed",
   },
   description:
-    "Zakariya Sayed is a Digital Marketing & Business Operations professional with 6+ years bridging marketing, operations, strategy and execution — brand building, performance marketing, e-commerce and procurement.",
+    "Portfolio of Zakariya Sayed, a Mumbai brand and digital marketing manager with 6+ years across brand building, social media, SEO, e-commerce and operations. Case studies: Army Industries, Inverness, Hanan Jafry, Spykar and Patanwala.",
   keywords: [
     "Zakariya Sayed",
     "Digital Marketing",
@@ -48,22 +30,22 @@ export const metadata: Metadata = {
   authors: [{ name: "Zakariya Sayed" }],
   creator: "Zakariya Sayed",
   openGraph: {
-    title: "Zakariya Sayed — Digital Marketing & Business Operations",
+    title: "Zakariya Sayed — Brand & Digital Marketing Manager",
     description:
-      "6+ years bridging marketing, operations, strategy and execution. Brand building, performance marketing, e-commerce and business growth.",
-    url: siteUrl,
+      "Case studies from Army Industries, Spykar, Inverness and more.",
+    url: siteUrl + "/",
     siteName: "Zakariya Sayed",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zakariya Sayed — Digital Marketing & Business Operations",
+    title: "Zakariya Sayed — Brand & Digital Marketing Manager",
     description:
-      "6+ years bridging marketing, operations, strategy and execution.",
+      "Case studies from Army Industries, Spykar, Inverness and more.",
   },
   robots: { index: true, follow: true },
-  alternates: { canonical: siteUrl },
+  alternates: { canonical: siteUrl + "/" },
 };
 
 export const viewport: Viewport = {
@@ -76,11 +58,11 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
-  jobTitle: "Digital Marketing & Business Operations Professional",
+  jobTitle: site.role,
   email: `mailto:${site.email}`,
-  telephone: site.phoneHref,
   address: { "@type": "PostalAddress", addressLocality: site.location },
-  url: siteUrl,
+  url: siteUrl + "/",
+  sameAs: [site.linkedin],
 };
 
 export default function RootLayout({
@@ -89,10 +71,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${serif.variable} ${sans.variable}`}
-    >
+    <html lang="en">
       <body>
         <script
           type="application/ld+json"

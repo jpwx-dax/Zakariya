@@ -20,6 +20,7 @@ const nextConfig = {
         basePath,
         assetPrefix: basePath,
         images: { unoptimized: true },
+        trailingSlash: true,
         // Exposed to the client so absolute links to /public assets resolve.
         env: { NEXT_PUBLIC_BASE_PATH: basePath },
       }

@@ -6,6 +6,9 @@
   --paper: #f4f1ec;
   --ink: #0d0d0d;
   --accent: #cb4b24;
+  --font-display: "Bricolage Grotesque Variable";
+  --font-sans: "Inter Variable";
+  --font-serif: "Fraunces";
 }
 
 @layer base {
