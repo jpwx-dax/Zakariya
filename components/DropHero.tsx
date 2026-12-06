@@ -62,7 +62,7 @@ export default function DropHero() {
       const gap = Math.max(4, W * 0.004);
       const total = lw.reduce((a, b) => a + b, 0) + gap * (letters.length - 1);
       let cx = (W - total) / 2;
-      const rowY = phone ? H * 0.62 : H * 0.4;
+      const rowY = phone ? H * 0.34 : H * 0.4;
 
       letters.forEach((el, i) => {
         const w = el.offsetWidth;
@@ -168,7 +168,11 @@ export default function DropHero() {
           phase = "assembling";
           phaseStart = now;
           assembleFrom = items.filter((i) => i.letter).map((i) => ({ ...i.body.position, a: i.body.angle }));
-          items.filter((i) => i.letter).forEach((i) => M.Body.setStatic(i.body, true));
+          items.filter((i) => i.letter).forEach((i) => {
+            M.Body.setStatic(i.body, true);
+            // Rise through the cards instead of lifting them up.
+            i.body.collisionFilter = { group: -1, category: 2, mask: 0 };
+          });
         }
         if (phase === "assembling") {
           const t = Math.min(1, (now - phaseStart) / ASSEMBLE_MS);
@@ -181,7 +185,10 @@ export default function DropHero() {
               M.Body.setPosition(i.body, { x: f.x + (tg.x - f.x) * k, y: f.y + (tg.y - f.y) * k });
               M.Body.setAngle(i.body, f.a * (1 - Math.min(1, t * 1.4)));
             });
-          if (t >= 1) phase = "word";
+          if (t >= 1) {
+            phase = "word";
+            items.filter((i) => i.letter).forEach((i) => (i.body.collisionFilter = { group: 0, category: 1, mask: 0xffffffff }));
+          }
         }
 
         items.forEach((i) => {
@@ -222,33 +229,6 @@ export default function DropHero() {
 
   const letters = site.dropWord.split("");
 
-  if (mode === "phone") {
-    return (
-      <section className="px-5 pb-12 pt-20">
-        <h1 className="sr-only">{site.name}</h1>
-        <div ref={box} className="pointer-events-none relative -mx-5 h-[42svh] min-h-[260px] overflow-hidden">
-          {letters.map((l, i) => (
-            <div
-              key={i}
-              data-letter
-              aria-hidden="true"
-              className="absolute left-0 top-0 font-display text-[17vw] font-extrabold leading-none text-lime"
-              style={{ visibility: "hidden" }}
-            >
-              {l}
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 text-lg text-white/85">{site.tagline}</p>
-        <div className="mt-8 grid grid-cols-2 gap-3">
-          {work.map((c, i) => (
-            <Card key={c.slug} c={c} i={i} />
-          ))}
-        </div>
-      </section>
-    );
-  }
-
   if (mode === "static") {
     return (
       <section className="px-5 pb-12 pt-28">
@@ -269,19 +249,20 @@ export default function DropHero() {
   return (
     <section
       ref={box}
-      className="relative h-[100svh] min-h-[620px] select-none overflow-hidden"
+      className="relative h-[100svh] min-h-[620px] touch-pan-y select-none overflow-hidden"
       aria-label="Zakariya Sayed. Grab and throw the cards, or click one to open the project."
     >
       <h1 className="sr-only">{site.name}</h1>
-      <p className="pointer-events-none absolute left-6 top-24 font-serif text-xl italic text-white/80 sm:left-10">
-        grab · throw · click a card to open it
+      <p className="pointer-events-none absolute left-5 top-24 font-serif text-lg italic text-white/80 sm:left-10 sm:text-xl">
+        <span className="md:hidden">tap a card to open it</span>
+        <span className="hidden md:inline">grab · throw · click a card to open it</span>
       </p>
       {letters.map((l, i) => (
         <div
           key={i}
           data-letter
           aria-hidden="true"
-          className="absolute left-0 top-0 cursor-grab font-display text-[13vw] font-extrabold leading-none text-lime active:cursor-grabbing lg:text-[12.5vw]"
+          className="pointer-events-none absolute left-0 top-0 font-display text-[17vw] font-extrabold leading-none text-lime md:pointer-events-auto md:cursor-grab md:text-[13vw] md:active:cursor-grabbing lg:text-[12.5vw]"
           style={{ visibility: "hidden" }}
         >
           {l}
@@ -320,16 +301,16 @@ function Card({
       onClick={onClick}
       draggable={false}
       className={`${
-        floating ? "absolute left-0 top-0 w-[230px] cursor-grab active:cursor-grabbing" : "block"
-      } rounded-2xl border-[3px] border-ink p-4 text-ink shadow-[5px_5px_0_#14141A]`}
+        floating ? "absolute left-0 top-0 w-[150px] p-3 md:w-[230px] md:cursor-grab md:p-4 md:active:cursor-grabbing" : "block p-4"
+      } rounded-2xl border-[3px] border-ink text-ink shadow-[5px_5px_0_#14141A]`}
       style={{ background: c.card, visibility: floating ? "hidden" : undefined }}
     >
       <div className="flex justify-between text-xs font-semibold">
         <span>{String(i + 1).padStart(2, "0")}</span>
         <span>↗</span>
       </div>
-      <p className="mt-3 font-display text-2xl font-extrabold leading-none">{c.brand}</p>
-      <p className="mt-1.5 text-[13px] leading-snug">{c.kind}</p>
+      <p className="mt-2 font-display text-lg font-extrabold leading-none md:mt-3 md:text-2xl">{c.brand}</p>
+      <p className="mt-1 text-[11px] leading-snug md:mt-1.5 md:text-[13px]">{c.kind}</p>
     </Link>
   );
 }
