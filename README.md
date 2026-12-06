@@ -1,6 +1,6 @@
 # Zakariya Sayed — portfolio
 
-Bento-grid home page with a case-study page for each project. Slides show on the page as a swipeable gallery (no PDFs).
+Drop-style home: the name falls into a pile and reassembles; brand cards can be thrown or clicked to open a case study. Cobalt and lime.
 
 ## Editing
 

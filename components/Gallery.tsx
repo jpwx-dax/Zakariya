@@ -66,7 +66,7 @@ export default function Gallery({ slides }: { slides: Slide[] }) {
             key={s.src}
             data-i={i}
             onClick={() => setOpen(i)}
-            className="group relative shrink-0 snap-start overflow-hidden rounded-2xl bg-white/5"
+            className="group relative shrink-0 snap-start overflow-hidden rounded-2xl bg-white/10"
             aria-label={`Open ${s.alt} full screen`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -85,12 +85,12 @@ export default function Gallery({ slides }: { slides: Slide[] }) {
           {slides.map((s, i) => (
             <span
               key={s.src}
-              className={`h-1.5 rounded-full transition-all ${i === active ? "w-6 bg-accent" : "w-1.5 bg-paper/25"}`}
+              className={`h-1.5 rounded-full transition-all ${i === active ? "w-6 bg-lime" : "w-1.5 bg-white/30"}`}
             />
           ))}
         </div>
         <div className="flex items-center gap-2">
-          <span className="mr-2 text-sm tabular-nums text-paper/60">
+          <span className="mr-2 text-sm tabular-nums text-white/60">
             {active + 1} / {slides.length}
           </span>
           <button

@@ -1,4 +1,4 @@
-// Single source of truth for every word and image on the site.
+// Single source of truth for every word, date and image on the site.
 // To change the portfolio, edit this file only.
 
 export const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -6,15 +6,18 @@ export const asset = (p: string) => `${base}${p}`;
 
 export const site = {
   name: "Zakariya Sayed",
-  firstName: "Zakariya",
-  lastName: "Sayed",
-  role: "Brand & Digital Marketing Manager",
+  dropWord: "ZAKARIYA",
+  role: "Marketing Manager",
+  roleLong: "Marketing Manager · Brand, Content & Digital",
   tagline:
-    "I build brands and the operations behind them: strategy, content, websites and marketplaces, from a blank page to orders shipped.",
+    "Six years of building brands end to end: strategy, content, websites, ads and the operations behind them.",
   email: "imzakiu@gmail.com",
+  phone: "+91 88284 85298",
+  phoneHref: "+918828485298",
   location: "Mumbai, India",
   linkedin: "https://www.linkedin.com/in/zakariya-sayed-8b61941b2/",
   url: "https://jpwx-dax.github.io/Zakariya/",
+  cv: "/Zakariya-Sayed-CV.pdf",
   // Drop a square photo at public/photo.jpg and set this to "/photo.jpg".
   photo: "" as string,
 };
@@ -22,10 +25,10 @@ export const site = {
 export type Stat = { value: string; label: string };
 
 export const stats: Stat[] = [
-  { value: "6+", label: "years in marketing and operations" },
-  { value: "2–3k", label: "chairs a month in Pepperfry orders at Army Industries" },
-  { value: "₹50k", label: "Meta Ads budget run for Patanwala" },
+  { value: "6+", label: "years in marketing" },
+  { value: "2–3k", label: "chairs a month in Pepperfry orders" },
   { value: "+40%", label: "social engagement for agency clients" },
+  { value: "₹50k", label: "Meta Ads budget run for Patanwala" },
 ];
 
 export type Metric = { value: string; label: string };
@@ -34,198 +37,213 @@ export type CaseStudy = {
   slug: string;
   brand: string;
   title: string;
-  kind: string; // short category shown on tiles
+  kind: string;
   role: string;
   period: string;
-  context: string; // where the work was done
+  context: string;
   tags: string[];
   challenge: string;
   did: string[];
   result: string;
   metrics?: Metric[];
-  cover: string;
-  slides: { src: string; alt: string; tall?: boolean }[];
-  accent: string; // tile colour
-  accentText: string;
+  slides: { src: string; alt: string }[];
+  card: string; // card colour in the drop
+  cardText: string;
 };
 
-const deck = (folder: string, n: number, brand: string) =>
-  Array.from({ length: n }, (_, i) => ({
-    src: `/work/${folder}/${String(i + 1).padStart(2, "0")}.webp`,
-    alt: `${brand} case study slide ${i + 1}`,
-  }));
+const slide = (folder: string, n: number, brand: string) => ({
+  src: `/work/${folder}/${String(n).padStart(2, "0")}.webp`,
+  alt: `${brand} slide ${n}`,
+});
+const slides = (folder: string, nums: number[], brand: string) => nums.map((n) => slide(folder, n, brand));
 
 export const work: CaseStudy[] = [
   {
+    slug: "pepperfry",
+    brand: "Pepperfry",
+    title: "Running a key B2B marketplace account",
+    kind: "Marketplace account",
+    role: "Marketing Manager & Business Operations",
+    period: "Apr 2023 – Sep 2026",
+    context: "Army Industries × Pepperfry (Casacraft and Mintwud)",
+    tags: ["Account servicing", "Listings", "Order coordination", "B2B"],
+    challenge:
+      "Pepperfry was one of Army Industries' biggest customers. Orders, listings and customer questions all had to run smoothly, every week, without losing the account.",
+    did: [
+      "Managed Pepperfry as a key B2B account for Casacraft and Mintwud.",
+      "Kept product listings accurate and up to date.",
+      "Coordinated orders between Pepperfry and the factory, and handled customer queries.",
+      "Wrote SOPs for the recurring order process so nothing depended on memory.",
+    ],
+    result: "A steady, reliable account ordering about 2,000 to 3,000 chairs a month.",
+    metrics: [
+      { value: "2–3k", label: "chairs a month" },
+      { value: "2", label: "Pepperfry brands served" },
+    ],
+    slides: slides("army-industries", [6, 3], "Army Industries"),
+    card: "#FF5A36",
+    cardText: "#14141A",
+  },
+  {
     slug: "army-industries",
     brand: "Army Industries",
-    title: "Taking a 20-year office-chair maker online",
-    kind: "Website, catalogue and marketplace",
-    role: "Marketing Manager",
+    title: "Running the whole marketing function for a 20-year chair maker",
+    kind: "Brand, website and sales",
+    role: "Marketing Manager & Business Operations",
     period: "Apr 2023 – Sep 2026",
-    context: "Army Industries, Navi Mumbai · office chairs and components",
-    tags: ["Website", "Product photography", "Pepperfry", "Procurement"],
+    context: "Army Industries, Navi Mumbai · office chairs",
+    tags: ["Website", "Product photography", "Email and WhatsApp", "Events"],
     challenge:
-      "An established manufacturer with 20+ years of credibility had no real digital storefront, no product catalogue and an online sales channel that needed running day to day.",
+      "An established manufacturer with 20+ years of credibility had no real digital storefront, no catalogue, and nobody owning marketing.",
     did: [
-      "Built and optimised armyindustries.com from scratch, including a buyer's guide and clear enquiry paths.",
-      "Set up the Google Business Profile and social media assets.",
-      "Shot the product photography and designed the full catalogue myself.",
-      "Managed the Pepperfry account (Casacraft and Mintwud): orders, communication and issue resolution.",
-      "Pitched new chair models to buyers and negotiated raw-material prices with vendors.",
+      "Owned the full marketing function as sole Marketing Manager, reporting to management.",
+      "Built armyindustries.com from scratch, with a chair buyer's guide and enquiry paths.",
+      "Shot the product photography and produced the complete catalogue.",
+      "Ran email campaigns and WhatsApp broadcasts, and grew enquiries through SEO, Google Business Profile and social.",
+      "Made pitch decks, pitched new models to corporate and retail buyers, and represented the brand at trade shows.",
+      "Planned the marketing budget, tracked results in Google Analytics and negotiated with vendors.",
     ],
-    result:
-      "A brand that customers could find and buy from online, and a Pepperfry account ordering about 2,000 to 3,000 chairs a month.",
+    result: "A brand customers could find, trust and buy from, with one person running marketing end to end.",
     metrics: [
-      { value: "2–3k", label: "chairs a month in Pepperfry orders" },
+      { value: "3+", label: "years as sole marketing manager" },
       { value: "20+", label: "years of brand history brought online" },
     ],
-    cover: "/work/army-industries/01.webp",
-    slides: deck("army-industries", 7, "Army Industries").filter((_, i) => i !== 1),
-    accent: "#5C0B12",
-    accentText: "#F7C1C1",
+    slides: slides("army-industries", [1, 3, 4, 5, 7], "Army Industries"),
+    card: "#D4FF3A",
+    cardText: "#14141A",
   },
   {
     slug: "inverness",
     brand: "Inverness",
-    title: "Making ear piercing feel safe for first-time customers",
-    kind: "Social strategy and education",
+    title: "Making ear piercing feel safe for first-timers",
+    kind: "Social strategy",
     role: "Account Manager & Content Strategist",
-    period: "Under 6 months",
+    period: "DotSyndicate · 2020 – 2023",
     context: "DotSyndicate (agency) · Inverness India",
-    tags: ["Social strategy", "Testimonials", "Education videos", "Reels and ads"],
+    tags: ["Social strategy", "Education videos", "Testimonials", "Paid social"],
     challenge:
-      "Parents and first-timers worry about hygiene and pain, so a global piercing brand needed Indian customers to trust it before they visited a store.",
+      "Parents and first-timers worry about hygiene and pain, so a global piercing brand needed Indian customers to trust it before they walked in.",
     did: [
-      "Owned the social media strategy and messaging across platforms.",
-      "Produced testimonial videos with real customers and product-education videos on the sterile piercing system.",
-      "Created safety and aftercare content that answered real customer questions.",
-      "Shot and edited reels and ran them across organic and paid placements.",
+      "Led the social media strategy and content.",
+      "Produced product-education, testimonial and aftercare videos.",
+      "Ran the content across organic and paid social.",
     ],
-    result:
-      "A brand voice built on education and proof, answering doubts before the purchase decision.",
-    cover: "/work/inverness/01.webp",
-    slides: deck("inverness", 8, "Inverness"),
-    accent: "#CECBF6",
-    accentText: "#26215C",
+    result: "A brand voice built on education and proof that answers doubts before the purchase.",
+    slides: slides("inverness", [1, 2, 3, 4, 5, 6, 7, 8], "Inverness"),
+    card: "#B9C6FF",
+    cardText: "#14141A",
   },
   {
-    slug: "hanan-jafry",
-    brand: "Hanan Jafry",
-    title: "Running a luxury bridal label's Instagram end to end",
-    kind: "Content and influencer marketing",
+    slug: "patanwala",
+    brand: "Patanwala",
+    title: "Keeping a heritage dairy brand fresh, with ads that sold",
+    kind: "Meta Ads and content",
     role: "Account Manager & Content Strategist",
-    period: "1 year",
-    context: "DotSyndicate (agency) · luxury womenswear",
-    tags: ["Content strategy", "Photography", "Reels", "Influencers"],
-    challenge:
-      "A bridal and festive label whose detail (mirror work, hand embroidery) gets lost in flat product shots needed Instagram to sell the craft.",
+    period: "DotSyndicate · 2020 – 2023",
+    context: "DotSyndicate (agency) · dairy since 1949",
+    tags: ["Meta Ads", "Reels", "Festive creative", "Influencers"],
+    challenge: "A 75-year-old dairy brand needed to stay relevant to health-conscious families all year round.",
     did: [
-      "Planned what to shoot, when to post and how to position each piece.",
-      "Styled and shot the product photography to show embroidery, fabric movement and silhouette.",
-      "Filmed and edited reels, and coordinated influencer features styled to each creator.",
-      "Ran posting and scheduling to keep the feed consistent.",
+      "Planned and ran Meta Ads with a budget of around ₹50,000: setup, targeting, creatives, monitoring and optimisation.",
+      "Produced reels, festive creatives and value-led ads like #HealthyWalaChoice.",
+      "Coordinated influencer collaborations.",
     ],
-    result: "One consistent visual identity across photography, video and influencer content.",
-    cover: "/work/hanan-jafry/01.webp",
-    slides: deck("hanan-jafry", 5, "Hanan Jafry"),
-    accent: "#085041",
-    accentText: "#E1F5EE",
+    result: "Consistent, recognisable content backed by paid campaigns that were tracked and optimised.",
+    metrics: [{ value: "₹50k", label: "Meta Ads budget managed" }],
+    slides: slides("patanwala", [1, 2, 3, 4, 5, 6, 7], "Patanwala"),
+    card: "#FFD23F",
+    cardText: "#14141A",
   },
   {
     slug: "spykar",
     brand: "Spykar",
     title: "Turning the logo into a festival campaign",
-    kind: "Campaign concept and design",
+    kind: "Campaign concept",
     role: "Account Manager & Content Strategist",
-    period: "1–2 years",
+    period: "DotSyndicate · 2020 – 2023",
     context: "DotSyndicate (agency) · team project",
     tags: ["Concept", "Design", "Festive calendar"],
-    challenge:
-      "Festival greetings from fashion brands all look alike. Spykar needed festive posts that were instantly recognisable as Spykar.",
+    challenge: "Festival posts from fashion brands all look alike. Spykar needed ones that were instantly Spykar.",
     did: [
-      "Contributed the concept: rework Spykar's own swirl mark into each festival's symbol (a kite string, a bow, a goddess's silhouette).",
-      "Designed posts in the series as part of the brand's creative team.",
+      "Contributed the concept of reworking Spykar's swirl mark into each festival's symbol.",
+      "Designed posts in the series with the brand's creative team.",
     ],
     result: "Routine festival greetings became a recurring, ownable brand device.",
-    cover: "/work/spykar/01.webp",
-    slides: deck("spykar", 6, "Spykar"),
-    accent: "#E24B4A",
-    accentText: "#FFFFFF",
+    slides: slides("spykar", [1, 2, 3, 4, 5, 6], "Spykar"),
+    card: "#FF8FB8",
+    cardText: "#14141A",
   },
   {
-    slug: "patanwala",
-    brand: "Patanwala",
-    title: "Keeping a heritage dairy brand fresh on social",
-    kind: "Content and campaigns",
+    slug: "hanan-jafry",
+    brand: "Hanan Jafry",
+    title: "Running a luxury bridal label's Instagram",
+    kind: "Content and influencers",
     role: "Account Manager & Content Strategist",
-    period: "1–2 years",
-    context: "DotSyndicate (agency) · dairy since 1949",
-    tags: ["Reels", "Seasonal creative", "Paid social", "Influencers"],
-    challenge:
-      "A 75-year-old dairy brand needed to stay relevant to health-conscious families through the year.",
+    period: "DotSyndicate · 2020 – 2023",
+    context: "DotSyndicate (agency) · luxury womenswear",
+    tags: ["Content strategy", "Photography", "Reels", "Influencers"],
+    challenge: "Hand embroidery and mirror work get lost in flat product shots. Instagram had to sell the craft.",
     did: [
-      "Shot and edited reels built on trending audio.",
-      "Designed seasonal and festive creative, including the #HealthyWalaChoice value ad (one beer vs three lassis at the same price).",
-      "Set up and ran paid social campaigns and coordinated influencer collaborations.",
+      "Planned what to shoot, when to post and how to position each piece.",
+      "Styled and shot product photography and reels.",
+      "Coordinated influencer features styled to each creator.",
     ],
-    result: "Stronger visual consistency and steady engagement across Instagram and Facebook.",
-    cover: "/work/patanwala/01.webp",
-    slides: deck("patanwala", 7, "Patanwala"),
-    accent: "#FAC775",
-    accentText: "#412402",
+    result: "One consistent visual identity across photography, video and influencers.",
+    slides: slides("hanan-jafry", [1, 2, 3, 4, 5], "Hanan Jafry"),
+    card: "#7CE0C3",
+    cardText: "#14141A",
   },
 ];
 
 export const getCase = (slug: string) => work.find((w) => w.slug === slug);
 
-export type Job = {
-  company: string;
-  role: string;
-  period: string;
-  location: string;
-  points: string[];
-};
+export type Job = { company: string; role: string; period: string; location: string; points: string[] };
 
 export const experience: Job[] = [
   {
     company: "PARK[N]PERKS",
     role: "Brand & Marketing Manager",
     period: "Sep 2026 – Oct 2026",
-    location: "Mumbai",
-    points: [],
+    location: "Mumbai · fintech app",
+    points: [
+      "Created the brand identity and 41-page brand guidelines.",
+      "Planned a six-platform social media strategy with a launch calendar and five content pillars.",
+      "Led website SEO and speed fixes: SEO score 91 → 100, mobile speed 38 → 84, load time ~40s → 3.9s.",
+      "Built the CEO's personal brand across six platforms, and set up a pre-publish quality check.",
+    ],
   },
   {
     company: "Army Industries",
-    role: "Marketing Manager",
+    role: "Marketing Manager & Business Operations",
     period: "Apr 2023 – Sep 2026",
-    location: "Navi Mumbai",
+    location: "Navi Mumbai · office chairs",
     points: [
-      "Built the website, Google Business Profile and full product catalogue from scratch.",
-      "Managed the Pepperfry account, about 2,000 to 3,000 chairs a month.",
-      "Handled sales pitching, vendor coordination and procurement.",
+      "Sole Marketing Manager: brand, website, content, digital, events and sales support.",
+      "Managed Pepperfry as a key B2B account, about 2,000–3,000 chairs a month.",
+      "Built the website, catalogue and product photography from scratch.",
     ],
   },
   {
     company: "DotSyndicate",
     role: "Account Manager & Content Strategist",
     period: "Mar 2020 – Apr 2023",
-    location: "Mumbai",
+    location: "Mumbai · marketing agency",
     points: [
-      "Grew client social media engagement by 40% through better targeting and content.",
-      "Ran content and influencer campaigns for Spykar, Inverness, Hanan Jafry and Patanwala.",
+      "Grew client social engagement by 40% through sharper targeting and content.",
+      "Ran Meta Ads, content and influencer campaigns for Patanwala, Inverness, Spykar and Hanan Jafry.",
     ],
   },
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Marketing", items: ["SEO", "Google Ads", "Meta Ads", "Email and WhatsApp", "Influencer marketing"] },
-  { group: "Brand and content", items: ["Brand guidelines", "Content strategy", "Reels", "Product photography", "Canva", "CapCut"] },
-  { group: "Operations", items: ["Pepperfry", "E-commerce", "Procurement", "Vendor management", "Customer support"] },
-  { group: "Tools", items: ["Google Analytics", "PageSpeed Insights", "Google Business Profile", "Excel", "Microsoft Teams"] },
+  { group: "Brand and strategy", items: ["Brand guidelines", "Positioning", "Tone of voice", "Content calendars"] },
+  { group: "Content", items: ["Creative direction", "Product photography", "Reels", "Canva", "CapCut"] },
+  { group: "Digital", items: ["Meta Ads", "Google Ads", "Google Analytics", "SEO", "Google Business Profile"] },
+  { group: "Business", items: ["Pepperfry", "Pitch decks", "Budgets", "Vendors and agencies", "SOPs"] },
 ];
 
 export const education = [
-  { title: "MBA, Logistics, Materials & Supply Chain", place: "DY Patil University", year: "2022 – 2024" },
+  { title: "MBA, Logistics & Supply Chain Management", place: "DY Patil University", year: "2025" },
   { title: "B.Com, Business", place: "K V Pendharkar College", year: "2018 – 2021" },
+  { title: "HSC, Commerce", place: "R.D. & S.H. National College", year: "2016 – 2018" },
 ];

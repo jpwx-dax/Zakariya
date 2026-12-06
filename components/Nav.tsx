@@ -1,27 +1,48 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site } from "@/lib/data";
 
-export default function Nav({ home = true }: { home?: boolean }) {
-  const prefix = home ? "" : "/";
+const pill =
+  "rounded-full border-2 border-white/80 px-3.5 py-1.5 text-sm font-medium text-white transition hover:bg-lime hover:border-lime hover:text-ink";
+
+export default function Nav() {
+  const path = usePathname();
+  const home = path === "/" || path === "";
+
   return (
-    <header className="sticky top-0 z-40 border-b border-white/5 bg-ink/80 backdrop-blur-md">
-      <nav className="container-x flex h-16 items-center justify-between">
-        <Link href="/" className="font-display text-lg font-bold tracking-tight" aria-label="Home">
-          ZS<span className="text-accent">.</span>
+    <header className="fixed inset-x-0 top-0 z-40">
+      <nav className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <Link href="/" className="leading-tight text-white">
+          <span className="block font-display text-lg font-extrabold tracking-tight">{site.name}</span>
+          <span className="flex items-center gap-2 text-[13px] text-white/80">
+            {site.role}
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-lime px-2 py-0.5 text-[11px] font-semibold text-ink">
+              <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+              Open to work
+            </span>
+          </span>
         </Link>
-        <div className="flex items-center gap-1 text-sm sm:gap-2">
-          <Link href={`${prefix}#work`} className="hidden rounded-full px-3 py-2 text-paper/70 hover:text-paper sm:block">
-            Work
+        <div className="flex items-center gap-2">
+          {home && (
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("drop:shake"))}
+              className={`${pill} hidden md:block`}
+            >
+              Shake
+            </button>
+          )}
+          <Link href="/#work" className={`${pill} hidden sm:block`}>
+            List view
           </Link>
-          <Link href={`${prefix}#experience`} className="hidden rounded-full px-3 py-2 text-paper/70 hover:text-paper sm:block">
-            Experience
+          <Link href="/about/" className={pill}>
+            About
           </Link>
-          <a
-            href={`mailto:${site.email}`}
-            className="rounded-full bg-paper px-4 py-2 font-medium text-ink transition hover:bg-accent hover:text-white"
-          >
-            Email me
-          </a>
+          <Link href="#contact" className={`${pill} hidden sm:block`}>
+            Contact
+          </Link>
         </div>
       </nav>
     </header>

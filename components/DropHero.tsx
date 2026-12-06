@@ -1,0 +1,302 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import type Matter from "matter-js";
+import { site, work } from "@/lib/data";
+
+/*
+  The home "drop": the letters of the name fall into a pile, lie there for
+  about five seconds, then lift back into a readable word. Brand cards fall
+  too and can be thrown around or clicked to open a case study.
+  - Any grab or throw pauses the reassembly until things have been still
+    for a few seconds.
+  - Phones and "reduce motion" get a calm, static layout instead.
+*/
+
+const PILE_MS = 5000; // how long the letters lie in a pile
+const IDLE_MS = 4000; // quiet time needed after a grab before reassembling
+const ASSEMBLE_MS = 900;
+
+type Item = { el: HTMLElement; body: Matter.Body; w: number; h: number; letter: boolean; target?: { x: number; y: number } };
+
+export default function DropHero() {
+  const box = useRef<HTMLDivElement>(null);
+  const [mode, setMode] = useState<"loading" | "physics" | "static">("loading");
+  const dragged = useRef(false);
+
+  useEffect(() => {
+    const small = window.matchMedia("(max-width: 767px)").matches;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setMode(small || calm ? "static" : "physics");
+  }, []);
+
+  useEffect(() => {
+    if (mode !== "physics" || !box.current) return;
+    let stopped = false;
+    let cleanup = () => {};
+
+    (async () => {
+      const M = (await import("matter-js")).default;
+      await document.fonts?.ready;
+      if (stopped || !box.current) return;
+      const root = box.current;
+      const W = root.clientWidth;
+      const H = root.clientHeight;
+
+      const engine = M.Engine.create({ gravity: { x: 0, y: 1.1 } });
+      const wall = { isStatic: true, render: { visible: false } };
+      M.Composite.add(engine.world, [
+        M.Bodies.rectangle(W / 2, H + 50, W * 3, 100, wall),
+        M.Bodies.rectangle(-50, H / 2, 100, H * 4, wall),
+        M.Bodies.rectangle(W + 50, H / 2, 100, H * 4, wall),
+      ]);
+
+      const items: Item[] = [];
+      const letters = Array.from(root.querySelectorAll<HTMLElement>("[data-letter]"));
+      const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-card]"));
+
+      // Where the assembled word sits.
+      const lw = letters.map((el) => el.offsetWidth);
+      const gap = Math.max(4, W * 0.004);
+      const total = lw.reduce((a, b) => a + b, 0) + gap * (letters.length - 1);
+      let cx = (W - total) / 2;
+      const rowY = H * 0.4;
+
+      letters.forEach((el, i) => {
+        const w = el.offsetWidth;
+        const h = el.offsetHeight * 0.78;
+        const target = { x: cx + w / 2, y: rowY };
+        cx += w + gap;
+        const body = M.Bodies.rectangle(
+          W * 0.15 + Math.random() * W * 0.7,
+          -h - i * 90 - Math.random() * 60,
+          w * 0.9,
+          h,
+          { chamfer: { radius: 8 }, restitution: 0.35, friction: 0.4, angle: (Math.random() - 0.5) * 1.2 }
+        );
+        items.push({ el, body, w, h, letter: true, target });
+      });
+
+      cards.forEach((el, i) => {
+        const w = el.offsetWidth;
+        const h = el.offsetHeight;
+        const body = M.Bodies.rectangle(
+          W * 0.1 + Math.random() * W * 0.8,
+          -H * 0.6 - i * 140,
+          w,
+          h,
+          { chamfer: { radius: 14 }, restitution: 0.25, friction: 0.5, angle: (Math.random() - 0.5) * 0.8 }
+        );
+        items.push({ el, body, w, h, letter: false });
+      });
+
+      M.Composite.add(engine.world, items.map((i) => i.body));
+      items.forEach((i) => (i.el.style.visibility = "visible"));
+
+      // Mouse: grab and throw. Keep page scrolling working.
+      const mouse = M.Mouse.create(root);
+      const m = mouse as unknown as { element: HTMLElement; mousewheel: EventListener };
+      m.element.removeEventListener("wheel", m.mousewheel);
+      m.element.removeEventListener("mousewheel", m.mousewheel);
+      m.element.removeEventListener("DOMMouseScroll", m.mousewheel);
+      const mc = M.MouseConstraint.create(engine, { mouse, constraint: { stiffness: 0.2 } as Matter.IConstraintDefinition });
+      M.Composite.add(engine.world, mc);
+
+      let phase: "pile" | "assembling" | "word" = "pile";
+      let phaseStart = performance.now();
+      let lastTouch = 0;
+      let downAt = { x: 0, y: 0 };
+      let assembleFrom: { x: number; y: number; a: number }[] = [];
+
+      const release = () => {
+        items.filter((i) => i.letter).forEach((i) => M.Body.setStatic(i.body, false));
+        phase = "pile";
+        phaseStart = performance.now();
+      };
+
+      // Native listeners decide "click or drag" instantly (Matter's own events
+      // only fire on the next physics step, which is too late for a click).
+      const onDown = (e: PointerEvent) => {
+        downAt = { x: e.clientX, y: e.clientY };
+        dragged.current = false;
+        lastTouch = performance.now();
+      };
+      const onMove = (e: PointerEvent) => {
+        if (e.buttons & 1 && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6) {
+          dragged.current = true;
+          lastTouch = performance.now();
+        }
+      };
+      root.addEventListener("pointerdown", onDown, true);
+      root.addEventListener("pointermove", onMove, true);
+
+      M.Events.on(mc, "mousedown", () => {
+        // Grabbing the finished word knocks it down again.
+        if (phase !== "pile") {
+          const hit = M.Query.point(items.filter((i) => i.letter).map((i) => i.body), mouse.position);
+          if (hit.length) release();
+        }
+      });
+      M.Events.on(mc, "mouseup", () => (lastTouch = performance.now()));
+
+      const onShake = () => {
+        release();
+        items.forEach((i) =>
+          M.Body.setVelocity(i.body, { x: (Math.random() - 0.5) * 30, y: -10 - Math.random() * 18 })
+        );
+      };
+      window.addEventListener("drop:shake", onShake);
+
+      const ease = (t: number) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
+
+      let raf = 0;
+      let last = performance.now();
+      const tick = (now: number) => {
+        const dt = Math.min(32, now - last);
+        last = now;
+        M.Engine.update(engine, dt);
+
+        const quiet = now - lastTouch > IDLE_MS && mouse.button !== 0;
+        if (phase === "pile" && now - phaseStart > PILE_MS && quiet) {
+          phase = "assembling";
+          phaseStart = now;
+          assembleFrom = items.filter((i) => i.letter).map((i) => ({ ...i.body.position, a: i.body.angle }));
+          items.filter((i) => i.letter).forEach((i) => M.Body.setStatic(i.body, true));
+        }
+        if (phase === "assembling") {
+          const t = Math.min(1, (now - phaseStart) / ASSEMBLE_MS);
+          const k = ease(t);
+          items
+            .filter((i) => i.letter)
+            .forEach((i, n) => {
+              const f = assembleFrom[n];
+              const tg = i.target!;
+              M.Body.setPosition(i.body, { x: f.x + (tg.x - f.x) * k, y: f.y + (tg.y - f.y) * k });
+              M.Body.setAngle(i.body, f.a * (1 - Math.min(1, t * 1.4)));
+            });
+          if (t >= 1) phase = "word";
+        }
+
+        items.forEach((i) => {
+          const { x, y } = i.body.position;
+          i.el.style.transform = `translate(${x - i.w / 2}px, ${y - i.el.offsetHeight / 2}px) rotate(${i.body.angle}rad)`;
+        });
+        if (!stopped) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+
+      cleanup = () => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener("drop:shake", onShake);
+        root.removeEventListener("pointerdown", onDown, true);
+        root.removeEventListener("pointermove", onMove, true);
+        M.Mouse.clearSourceEvents(mouse);
+        M.Engine.clear(engine);
+      };
+    })();
+
+    // Rebuild on a real resize so the walls and word fit the new size.
+    let rt: ReturnType<typeof setTimeout>;
+    const w0 = window.innerWidth;
+    const onResize = () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => {
+        if (Math.abs(window.innerWidth - w0) > 60) window.location.reload();
+      }, 400);
+    };
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      stopped = true;
+      cleanup();
+      window.removeEventListener("resize", onResize);
+    };
+  }, [mode]);
+
+  const letters = site.dropWord.split("");
+
+  if (mode === "static") {
+    return (
+      <section className="px-5 pb-12 pt-28">
+        <h1 className="sr-only">{site.name}</h1>
+        <p aria-hidden="true" className="font-display text-[17vw] font-extrabold leading-[0.85] tracking-tight text-lime">
+          {site.dropWord}
+        </p>
+        <p className="mt-4 text-lg text-white/85">{site.tagline}</p>
+        <div className="mt-8 grid grid-cols-2 gap-3">
+          {work.map((c, i) => (
+            <Card key={c.slug} c={c} i={i} />
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section
+      ref={box}
+      className="relative h-[100svh] min-h-[620px] select-none overflow-hidden"
+      aria-label="Zakariya Sayed. Grab and throw the cards, or click one to open the project."
+    >
+      <h1 className="sr-only">{site.name}</h1>
+      <p className="pointer-events-none absolute left-6 top-24 font-serif text-xl italic text-white/80 sm:left-10">
+        grab · throw · click a card to open it
+      </p>
+      {letters.map((l, i) => (
+        <div
+          key={i}
+          data-letter
+          aria-hidden="true"
+          className="absolute left-0 top-0 cursor-grab font-display text-[13vw] font-extrabold leading-none text-lime active:cursor-grabbing lg:text-[12.5vw]"
+          style={{ visibility: "hidden" }}
+        >
+          {l}
+        </div>
+      ))}
+      {work.map((c, i) => (
+        <Card
+          key={c.slug}
+          c={c}
+          i={i}
+          floating
+          onClick={(e) => {
+            if (dragged.current) e.preventDefault();
+          }}
+        />
+      ))}
+    </section>
+  );
+}
+
+function Card({
+  c,
+  i,
+  floating,
+  onClick,
+}: {
+  c: (typeof work)[number];
+  i: number;
+  floating?: boolean;
+  onClick?: (e: React.MouseEvent) => void;
+}) {
+  return (
+    <Link
+      href={`/work/${c.slug}`}
+      data-card={floating ? "" : undefined}
+      onClick={onClick}
+      draggable={false}
+      className={`${
+        floating ? "absolute left-0 top-0 w-[230px] cursor-grab active:cursor-grabbing" : "block"
+      } rounded-2xl border-[3px] border-ink p-4 text-ink shadow-[5px_5px_0_#14141A]`}
+      style={{ background: c.card, visibility: floating ? "hidden" : undefined }}
+    >
+      <div className="flex justify-between text-xs font-semibold">
+        <span>{String(i + 1).padStart(2, "0")}</span>
+        <span>↗</span>
+      </div>
+      <p className="mt-3 font-display text-2xl font-extrabold leading-none">{c.brand}</p>
+      <p className="mt-1.5 text-[13px] leading-snug">{c.kind}</p>
+    </Link>
+  );
+}

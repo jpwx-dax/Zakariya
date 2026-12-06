@@ -18,6 +18,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return { title: `${c.brand}: ${c.title}`, description: c.challenge };
 }
 
+const box = "rounded-3xl border-[3px] border-ink p-6 text-ink shadow-[6px_6px_0_#14141A] sm:p-8";
+
 export default function CasePage({ params }: { params: { slug: string } }) {
   const c = getCase(params.slug);
   if (!c) notFound();
@@ -26,78 +28,81 @@ export default function CasePage({ params }: { params: { slug: string } }) {
 
   return (
     <>
-      <Nav home={false} />
-      <main className="container-x py-8 sm:py-12">
-        <Link href="/" className="text-sm text-paper/60 hover:text-paper">
+      <Nav />
+      <main className="mx-auto max-w-6xl px-5 pb-20 pt-28 sm:px-8 sm:pt-32">
+        <Link href="/#work" className="text-sm text-white/75 hover:text-white">
           ← All work
         </Link>
 
-        <header className="mt-8 max-w-5xl">
-          <span className="inline-block rounded-full px-3 py-1 text-xs font-medium" style={{ background: c.accent, color: c.accentText }}>
+        <header className="mt-6">
+          <span
+            className="inline-block rounded-full border-2 border-ink px-3 py-1 text-sm font-semibold"
+            style={{ background: c.card, color: c.cardText }}
+          >
             {c.kind}
           </span>
-          <p className="mt-6 font-display text-2xl font-bold text-paper/70">{c.brand}</p>
-          <h1 className="display mt-2 text-5xl sm:text-7xl">{c.title}</h1>
+          <p className="mt-6 font-display text-2xl font-extrabold text-lime">{c.brand}</p>
+          <h1 className="mt-2 max-w-4xl font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-7xl">
+            {c.title}
+          </h1>
           <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-sm">
-            <div>
-              <dt className="eyebrow">Role</dt>
-              <dd className="mt-1">{c.role}</dd>
-            </div>
-            <div>
-              <dt className="eyebrow">When</dt>
-              <dd className="mt-1">{c.period}</dd>
-            </div>
-            <div>
-              <dt className="eyebrow">Where</dt>
-              <dd className="mt-1">{c.context}</dd>
-            </div>
+            {[
+              ["Role", c.role],
+              ["When", c.period],
+              ["Where", c.context],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <dt className="font-semibold uppercase tracking-wider text-white/60">{k}</dt>
+                <dd className="mt-1 text-white">{v}</dd>
+              </div>
+            ))}
           </dl>
         </header>
 
         {c.metrics && (
-          <div className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="mt-10 flex flex-wrap gap-4">
             {c.metrics.map((m) => (
-              <div key={m.label} className="rounded-3xl bg-[#1A1A1A] p-5 sm:p-6">
-                <p className="font-display text-3xl font-bold sm:text-4xl">{m.value}</p>
-                <p className="mt-2 text-sm text-paper/60">{m.label}</p>
+              <div key={m.label} className={`${box} min-w-[200px] flex-1 bg-lime`}>
+                <p className="font-display text-5xl font-extrabold tracking-tight">{m.value}</p>
+                <p className="mt-1 font-medium">{m.label}</p>
               </div>
             ))}
           </div>
         )}
 
-        <section className="mt-12 grid gap-3 lg:grid-cols-3">
-          <div className="rounded-3xl bg-[#1A1A1A] p-6 sm:p-8">
-            <h2 className="eyebrow">The challenge</h2>
-            <p className="mt-4 text-[17px] leading-relaxed text-paper/85">{c.challenge}</p>
+        <section className="mt-10 grid gap-4 lg:grid-cols-3">
+          <div className={`${box} bg-white`}>
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-ink/60">The challenge</h2>
+            <p className="mt-3 text-lg leading-relaxed">{c.challenge}</p>
           </div>
-          <div className="rounded-3xl bg-[#1A1A1A] p-6 sm:p-8">
-            <h2 className="eyebrow">What I did</h2>
-            <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-paper/80">
+          <div className={`${box} bg-white`}>
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-ink/60">What I did</h2>
+            <ul className="mt-3 space-y-2.5 leading-relaxed">
               {c.did.map((d) => (
                 <li key={d} className="flex gap-3">
-                  <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                  <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-cobalt" />
                   {d}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-3xl bg-paper p-6 text-ink sm:p-8">
-            <h2 className="eyebrow text-ink/60">The result</h2>
-            <p className="mt-4 font-serif text-2xl italic leading-snug">{c.result}</p>
+          <div className={box} style={{ background: c.card }}>
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-ink/70">The result</h2>
+            <p className="mt-3 font-display text-3xl font-extrabold leading-tight">{c.result}</p>
           </div>
         </section>
 
         <section className="mt-16">
-          <div className="mb-6 flex items-end justify-between gap-4">
-            <h2 className="display text-4xl sm:text-5xl">The work</h2>
-            <p className="hidden text-sm text-paper/50 sm:block">Swipe or use the arrows. Tap a slide to view it full screen.</p>
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <h2 className="font-display text-5xl font-extrabold tracking-tight">The work</h2>
+            <p className="text-sm text-white/70">Swipe or use the arrows. Tap a slide to see it full screen.</p>
           </div>
           <Gallery slides={c.slides} />
         </section>
 
         <div className="mt-10 flex flex-wrap gap-2">
           {c.tags.map((t) => (
-            <span key={t} className="rounded-full border border-white/15 px-3 py-1.5 text-sm text-paper/70">
+            <span key={t} className="rounded-full border-2 border-white/40 px-3 py-1.5 text-sm">
               {t}
             </span>
           ))}
@@ -105,13 +110,18 @@ export default function CasePage({ params }: { params: { slug: string } }) {
 
         <Link
           href={`/work/${next.slug}`}
-          className="group mt-20 flex items-center justify-between gap-6 border-t border-white/10 pt-10"
+          className="group mt-16 flex items-center justify-between gap-6 border-t-2 border-white/25 pt-10"
         >
           <div>
-            <p className="eyebrow">Next project</p>
-            <p className="display mt-3 text-4xl transition group-hover:text-accent sm:text-6xl">{next.brand}</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-white/60">Next project</p>
+            <p className="mt-2 font-display text-5xl font-extrabold tracking-tight transition group-hover:text-lime sm:text-7xl">
+              {next.brand}
+            </p>
           </div>
-          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-paper text-xl text-ink transition group-hover:bg-accent group-hover:text-white">
+          <span
+            className="grid h-14 w-14 shrink-0 place-items-center rounded-full border-[3px] border-ink text-xl text-ink shadow-[4px_4px_0_#14141A]"
+            style={{ background: next.card }}
+          >
             →
           </span>
         </Link>

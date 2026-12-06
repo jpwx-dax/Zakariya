@@ -11,11 +11,11 @@ const siteUrl = "https://jpwx-dax.github.io/Zakariya";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Zakariya Sayed — Brand & Digital Marketing Manager",
+    default: "Zakariya Sayed — Marketing Manager",
     template: "%s — Zakariya Sayed",
   },
   description:
-    "Portfolio of Zakariya Sayed, a Mumbai brand and digital marketing manager with 6+ years across brand building, social media, SEO, e-commerce and operations. Case studies: Army Industries, Inverness, Hanan Jafry, Spykar and Patanwala.",
+    "Portfolio of Zakariya Sayed, a Mumbai brand and digital marketing manager with 6+ years across brand building, social media, SEO, e-commerce and operations. Case studies: Pepperfry, Army Industries, Inverness, Hanan Jafry, Spykar and Patanwala.",
   keywords: [
     "Zakariya Sayed",
     "Digital Marketing",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Zakariya Sayed" }],
   creator: "Zakariya Sayed",
   openGraph: {
-    title: "Zakariya Sayed — Brand & Digital Marketing Manager",
+    title: "Zakariya Sayed — Marketing Manager",
     description:
       "Case studies from Army Industries, Spykar, Inverness and more.",
     url: siteUrl + "/",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zakariya Sayed — Brand & Digital Marketing Manager",
+    title: "Zakariya Sayed — Marketing Manager",
     description:
       "Case studies from Army Industries, Spykar, Inverness and more.",
   },

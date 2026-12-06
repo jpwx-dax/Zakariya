@@ -35,8 +35,8 @@
   }
 
   body {
-    background-color: var(--ink);
-    color: var(--paper);
+    background-color: #2337ff;
+    color: #ffffff;
     font-family: var(--font-sans), system-ui, sans-serif;
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
