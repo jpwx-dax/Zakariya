@@ -59,32 +59,6 @@ const slides = (folder: string, nums: number[], brand: string) => nums.map((n) =
 
 export const work: CaseStudy[] = [
   {
-    slug: "pepperfry",
-    brand: "Pepperfry",
-    title: "Running a key B2B marketplace account",
-    kind: "Marketplace account",
-    role: "Marketing Manager & Business Operations",
-    period: "Apr 2023 – Sep 2026",
-    context: "Army Industries × Pepperfry (Casacraft and Mintwud)",
-    tags: ["Account servicing", "Listings", "Order coordination", "B2B"],
-    challenge:
-      "Pepperfry was one of Army Industries' biggest customers. Orders, listings and customer questions all had to run smoothly, every week, without losing the account.",
-    did: [
-      "Managed Pepperfry as a key B2B account for Casacraft and Mintwud.",
-      "Kept product listings accurate and up to date.",
-      "Coordinated orders between Pepperfry and the factory, and handled customer queries.",
-      "Wrote SOPs for the recurring order process so nothing depended on memory.",
-    ],
-    result: "A steady, reliable account ordering about 2,000 to 3,000 chairs a month.",
-    metrics: [
-      { value: "2–3k", label: "chairs a month" },
-      { value: "2", label: "Pepperfry brands served" },
-    ],
-    slides: slides("army-industries", [6, 3], "Army Industries"),
-    card: "#FF5A36",
-    cardText: "#14141A",
-  },
-  {
     slug: "army-industries",
     brand: "Army Industries",
     title: "Running the whole marketing function for a 20-year chair maker",
@@ -92,23 +66,26 @@ export const work: CaseStudy[] = [
     role: "Marketing Manager & Business Operations",
     period: "Apr 2023 – Sep 2026",
     context: "Army Industries, Navi Mumbai · office chairs",
-    tags: ["Website", "Product photography", "Email and WhatsApp", "Events"],
+    tags: ["Website", "Product photography", "Pepperfry", "Email and WhatsApp", "Events"],
     challenge:
       "An established manufacturer with 20+ years of credibility had no real digital storefront, no catalogue, and nobody owning marketing.",
     did: [
       "Owned the full marketing function as sole Marketing Manager, reporting to management.",
       "Built armyindustries.com from scratch, with a chair buyer's guide and enquiry paths.",
       "Shot the product photography and produced the complete catalogue.",
+      "Managed Pepperfry as a key B2B account (Casacraft and Mintwud): listings, order coordination with the factory, customer queries and SOPs.",
       "Ran email campaigns and WhatsApp broadcasts, and grew enquiries through SEO, Google Business Profile and social.",
       "Made pitch decks, pitched new models to corporate and retail buyers, and represented the brand at trade shows.",
       "Planned the marketing budget, tracked results in Google Analytics and negotiated with vendors.",
     ],
-    result: "A brand customers could find, trust and buy from, with one person running marketing end to end.",
+    result:
+      "A brand customers could find, trust and buy from, and a Pepperfry account ordering about 2,000 to 3,000 chairs a month.",
     metrics: [
+      { value: "2–3k", label: "chairs a month in Pepperfry orders" },
       { value: "3+", label: "years as sole marketing manager" },
       { value: "20+", label: "years of brand history brought online" },
     ],
-    slides: slides("army-industries", [1, 3, 4, 5, 7], "Army Industries"),
+    slides: slides("army-industries", [1, 3, 6, 4, 5, 7], "Army Industries"),
     card: "#D4FF3A",
     cardText: "#14141A",
   },
