@@ -27,7 +27,7 @@ export default function About() {
       <Nav />
       <main>
         {/* Smiley first */}
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-32 sm:px-8 lg:grid-cols-[1.3fr_1fr] lg:pt-40">
+        <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-36 sm:px-8 sm:pt-32 lg:grid-cols-[1.3fr_1fr] lg:pt-40">
           <h1 className="font-display text-[15vw] font-extrabold leading-[0.88] tracking-tight sm:text-8xl lg:text-[7.5rem]">
             Serious work.
             <br />

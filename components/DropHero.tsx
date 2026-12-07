@@ -276,7 +276,11 @@ export default function DropHero() {
       aria-label="Zakariya Sayed. Grab and throw the cards, or click one to open the project."
     >
       <h1 className="sr-only">{site.name}</h1>
-      <p className="pointer-events-none absolute left-5 top-24 font-serif text-lg italic text-white/80 sm:left-10 sm:text-xl">
+      <p className="pointer-events-none absolute left-4 top-[120px] flex flex-wrap items-center gap-x-3 gap-y-1 font-serif text-base italic text-white/80 sm:left-10 sm:top-24 sm:text-xl">
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-lime px-2 py-0.5 font-sans text-[11px] font-semibold not-italic text-ink sm:hidden">
+          <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+          Open to work
+        </span>
         grab · throw · tap a card to open it
       </p>
       {letters.map((l, i) => (
