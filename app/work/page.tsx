@@ -13,7 +13,7 @@ export default function WorkPage() {
   return (
     <>
       <Nav />
-      <main className="pt-24">
+      <main className="pt-32 sm:pt-24">
         <section className="mx-auto max-w-6xl px-5 pb-10 pt-6 sm:px-8">
           <h1 className="font-display text-6xl font-extrabold leading-[0.9] tracking-tight sm:text-8xl">Work</h1>
           <p className="mt-4 max-w-xl text-lg text-white/80">{site.tagline}</p>

@@ -11,7 +11,7 @@ export default function ContactPage() {
   return (
     <>
       <Nav />
-      <main className="flex min-h-[100svh] flex-col justify-center bg-lime pt-24">
+      <main className="flex min-h-[100svh] flex-col justify-center bg-lime pt-32 sm:pt-24">
         <Footer />
       </main>
     </>
