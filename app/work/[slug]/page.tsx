@@ -30,7 +30,7 @@ export default function CasePage({ params }: { params: { slug: string } }) {
     <>
       <Nav />
       <main className="mx-auto max-w-6xl px-5 pb-20 pt-28 sm:px-8 sm:pt-32">
-        <Link href="/#work" className="text-sm text-white/75 hover:text-white">
+        <Link href="/work/" className="text-sm text-white/75 hover:text-white">
           ← All work
         </Link>
 

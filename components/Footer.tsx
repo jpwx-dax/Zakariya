@@ -2,7 +2,7 @@ import { asset, site } from "@/lib/data";
 
 export default function Footer() {
   return (
-    <footer id="contact" className="scroll-mt-20 bg-lime text-ink">
+    <footer id="contact" className="bg-lime text-ink">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <p className="text-sm font-semibold uppercase tracking-[0.18em]">Contact</p>
         <h2 className="mt-3 font-display text-6xl font-extrabold leading-[0.9] tracking-tight sm:text-8xl">

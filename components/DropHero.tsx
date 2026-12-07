@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import type Matter from "matter-js";
 import { site, work } from "@/lib/data";
 
@@ -25,6 +26,7 @@ export default function DropHero() {
   const box = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"loading" | "physics" | "phone" | "static">("loading");
   const dragged = useRef(false);
+  const router = useRouter();
 
   useEffect(() => {
     const small = window.matchMedia("(max-width: 767px)").matches;
@@ -111,7 +113,8 @@ export default function DropHero() {
       let mouse: Matter.Mouse | null = null;
       let onDown: (e: PointerEvent) => void = () => {};
       let onMove: (e: PointerEvent) => void = () => {};
-      if (!phone) {
+      let onUp: (e: PointerEvent) => void = () => {};
+      {
       // Mouse: grab and throw. Keep page scrolling working.
       mouse = M.Mouse.create(root);
       const m = mouse as unknown as { element: HTMLElement; mousewheel: EventListener };
@@ -134,6 +137,13 @@ export default function DropHero() {
           lastTouch = performance.now();
         }
       };
+      onUp = (e: PointerEvent) => {
+        lastTouch = performance.now();
+        if (dragged.current) return;
+        const card = (e.target as HTMLElement).closest<HTMLAnchorElement>("[data-card]");
+        if (card) router.push(card.dataset.href!);
+      };
+      root.addEventListener("pointerup", onUp, true);
       root.addEventListener("pointerdown", onDown, true);
       root.addEventListener("pointermove", onMove, true);
 
@@ -214,6 +224,7 @@ export default function DropHero() {
       cleanup = () => {
         cancelAnimationFrame(raf);
         window.removeEventListener("drop:shake", onShake);
+        root.removeEventListener("pointerup", onUp, true);
         root.removeEventListener("pointerdown", onDown, true);
         root.removeEventListener("pointermove", onMove, true);
         if (mouse) M.Mouse.clearSourceEvents(mouse);
@@ -243,7 +254,7 @@ export default function DropHero() {
 
   if (mode === "static") {
     return (
-      <section className="px-5 pb-12 pt-28">
+      <section className="h-full overflow-y-auto px-5 pb-12 pt-28">
         <h1 className="sr-only">{site.name}</h1>
         <p aria-hidden="true" className="font-display text-[17vw] font-extrabold leading-[0.85] tracking-tight text-lime">
           {site.dropWord}
@@ -261,20 +272,19 @@ export default function DropHero() {
   return (
     <section
       ref={box}
-      className="relative h-[100svh] min-h-[620px] touch-pan-y select-none overflow-hidden"
+      className="relative h-full touch-none select-none overflow-hidden"
       aria-label="Zakariya Sayed. Grab and throw the cards, or click one to open the project."
     >
       <h1 className="sr-only">{site.name}</h1>
       <p className="pointer-events-none absolute left-5 top-24 font-serif text-lg italic text-white/80 sm:left-10 sm:text-xl">
-        <span className="md:hidden">tap a card to open it</span>
-        <span className="hidden md:inline">grab · throw · click a card to open it</span>
+        grab · throw · tap a card to open it
       </p>
       {letters.map((l, i) => (
         <div
           key={i}
           data-letter
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 font-display text-[17vw] font-extrabold leading-none text-lime md:pointer-events-auto md:cursor-grab md:text-[13vw] md:active:cursor-grabbing lg:text-[12.5vw]"
+          className="absolute left-0 top-0 cursor-grab font-display text-[17vw] font-extrabold leading-none text-lime active:cursor-grabbing md:text-[13vw] lg:text-[12.5vw]"
           style={{ visibility: "hidden" }}
         >
           {l}
@@ -287,7 +297,7 @@ export default function DropHero() {
           i={i}
           floating
           onClick={(e) => {
-            if (dragged.current) e.preventDefault();
+            if (e.detail !== 0) e.preventDefault();
           }}
         />
       ))}
@@ -310,10 +320,11 @@ function Card({
     <Link
       href={`/work/${c.slug}`}
       data-card={floating ? "" : undefined}
+      data-href={`/work/${c.slug}`}
       onClick={onClick}
       draggable={false}
       className={`${
-        floating ? "absolute left-0 top-0 w-[150px] p-3 md:w-[230px] md:cursor-grab md:p-4 md:active:cursor-grabbing" : "block p-4"
+        floating ? "absolute left-0 top-0 w-[150px] cursor-grab p-3 active:cursor-grabbing md:w-[230px] md:p-4" : "block p-4"
       } rounded-2xl border-[3px] border-ink text-ink shadow-[5px_5px_0_#14141A]`}
       style={{ background: c.card, visibility: floating ? "hidden" : undefined }}
     >

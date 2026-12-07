@@ -7,7 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://jpwx-dax.github.io/Zakariya";
   return [
     { url: `${base}/`, changeFrequency: "monthly", priority: 1 },
+    { url: `${base}/work/`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/about/`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/contact/`, changeFrequency: "yearly", priority: 0.7 },
     ...work.map((w) => ({ url: `${base}/work/${w.slug}/`, changeFrequency: "yearly" as const, priority: 0.8 })),
   ];
 }
