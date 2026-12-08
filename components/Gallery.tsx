@@ -73,6 +73,8 @@ export default function Gallery({ slides }: { slides: Slide[] }) {
             <img
               src={asset(s.src)}
               alt={s.alt}
+              width={1600}
+              height={900}
               loading={i < 2 ? "eager" : "lazy"}
               className="h-[52vw] max-h-[560px] w-auto max-w-none object-contain transition duration-500 group-hover:scale-[1.02] sm:h-[42vw]"
             />

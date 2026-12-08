@@ -35,17 +35,18 @@ export const metadata: Metadata = {
       "Case studies from Army Industries, Spykar, Inverness and more.",
     url: siteUrl + "/",
     siteName: "Zakariya Sayed",
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
+    images: [{ url: "https://jpwx-dax.github.io/Zakariya/og.png", width: 1200, height: 630, alt: "Zakariya Sayed, Marketing Manager" }],
   },
   twitter: {
     card: "summary_large_image",
+    images: ["https://jpwx-dax.github.io/Zakariya/og.png"],
     title: "Zakariya Sayed — Marketing Manager",
     description:
       "Case studies from Army Industries, Spykar, Inverness and more.",
   },
   robots: { index: true, follow: true },
-  alternates: { canonical: siteUrl + "/" },
 };
 
 export const viewport: Viewport = {

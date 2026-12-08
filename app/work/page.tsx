@@ -6,6 +6,7 @@ import { site, stats, work } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Work",
+  alternates: { canonical: "https://jpwx-dax.github.io/Zakariya/work/" },
   description: "Case studies: Army Industries and Pepperfry, Inverness, Patanwala, Spykar and Hanan Jafry.",
 };
 

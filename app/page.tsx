@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import DropHero from "@/components/DropHero";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://jpwx-dax.github.io/Zakariya/" },
+};
 
 // One screen, no scrolling: just the name and the cards. Work, About and
 // Contact each live on their own page.

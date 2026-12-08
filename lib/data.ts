@@ -14,6 +14,7 @@ export const site = {
   email: "imzakiu@gmail.com",
   phone: "+91 88284 85298",
   phoneHref: "+918828485298",
+  homeLine: "I build brands end to end: strategy, content, websites and ads. 6+ years, Mumbai.",
   location: "Mumbai, India",
   linkedin: "https://www.linkedin.com/in/zakariya-sayed-8b61941b2/",
   url: "https://jpwx-dax.github.io/Zakariya/",
@@ -47,6 +48,7 @@ export type CaseStudy = {
   result: string;
   metrics?: Metric[];
   slides: { src: string; alt: string }[];
+  reels?: { id: string; label: string; note: string }[];
   card: string; // card colour in the drop
   cardText: string;
 };
@@ -85,7 +87,7 @@ export const work: CaseStudy[] = [
       { value: "3+", label: "years as sole marketing manager" },
       { value: "20+", label: "years of brand history brought online" },
     ],
-    slides: slides("army-industries", [1, 3, 6, 4, 5, 7], "Army Industries"),
+    slides: slides("army-industries", [1, 4, 5, 3, 7], "Army Industries"),
     card: "#D4FF3A",
     cardText: "#14141A",
   },
@@ -95,7 +97,7 @@ export const work: CaseStudy[] = [
     title: "Making ear piercing feel safe for first-timers",
     kind: "Social strategy",
     role: "Account Manager & Content Strategist",
-    period: "DotSyndicate · 2020 – 2023",
+    period: "During DotSyndicate, 2020 – 2023",
     context: "DotSyndicate (agency) · Inverness India",
     tags: ["Social strategy", "Education videos", "Testimonials", "Paid social"],
     challenge:
@@ -106,17 +108,20 @@ export const work: CaseStudy[] = [
       "Ran the content across organic and paid social.",
     ],
     result: "A brand voice built on education and proof that answers doubts before the purchase.",
-    slides: slides("inverness", [1, 2, 3, 4, 5, 6, 7, 8], "Inverness"),
+    slides: slides("inverness", [1, 4, 5, 3, 6], "Inverness"),
+    reels: [
+      { id: "CoreBXNjOWL", label: "Let's make piercing easy", note: "Feb 2023" },
+    ],
     card: "#B9C6FF",
     cardText: "#14141A",
   },
   {
     slug: "patanwala",
     brand: "Patanwala",
-    title: "Keeping a heritage dairy brand fresh, with ads that sold",
+    title: "Keeping a heritage dairy brand fresh, season after season",
     kind: "Meta Ads and content",
     role: "Account Manager & Content Strategist",
-    period: "DotSyndicate · 2020 – 2023",
+    period: "During DotSyndicate, 2020 – 2023",
     context: "DotSyndicate (agency) · dairy since 1949",
     tags: ["Meta Ads", "Reels", "Festive creative", "Influencers"],
     challenge: "A 75-year-old dairy brand needed to stay relevant to health-conscious families all year round.",
@@ -127,7 +132,11 @@ export const work: CaseStudy[] = [
     ],
     result: "Consistent, recognisable content backed by paid campaigns that were tracked and optimised.",
     metrics: [{ value: "₹50k", label: "Meta Ads budget managed" }],
-    slides: slides("patanwala", [1, 2, 3, 4, 5, 6, 7], "Patanwala"),
+    slides: slides("patanwala", [1, 4, 5, 6, 3], "Patanwala"),
+    reels: [
+      { id: "Ch9yHjnjemH", label: "Brand reel", note: "3.2K likes" },
+      { id: "ChkM03XIkox", label: "Goregaon outlet sneak peek", note: "Aug 2022" },
+    ],
     card: "#FFD23F",
     cardText: "#14141A",
   },
@@ -137,7 +146,7 @@ export const work: CaseStudy[] = [
     title: "Turning the logo into a festival campaign",
     kind: "Campaign concept",
     role: "Account Manager & Content Strategist",
-    period: "DotSyndicate · 2020 – 2023",
+    period: "During DotSyndicate, 2020 – 2023",
     context: "DotSyndicate (agency) · team project",
     tags: ["Concept", "Design", "Festive calendar"],
     challenge: "Festival posts from fashion brands all look alike. Spykar needed ones that were instantly Spykar.",
@@ -146,7 +155,7 @@ export const work: CaseStudy[] = [
       "Designed posts in the series with the brand's creative team.",
     ],
     result: "Routine festival greetings became a recurring, ownable brand device.",
-    slides: slides("spykar", [1, 2, 3, 4, 5, 6], "Spykar"),
+    slides: slides("spykar", [1, 5, 4, 3], "Spykar"),
     card: "#FF8FB8",
     cardText: "#14141A",
   },
@@ -156,7 +165,7 @@ export const work: CaseStudy[] = [
     title: "Running a luxury bridal label's Instagram",
     kind: "Content and influencers",
     role: "Account Manager & Content Strategist",
-    period: "DotSyndicate · 2020 – 2023",
+    period: "During DotSyndicate, 2020 – 2023",
     context: "DotSyndicate (agency) · luxury womenswear",
     tags: ["Content strategy", "Photography", "Reels", "Influencers"],
     challenge: "Hand embroidery and mirror work get lost in flat product shots. Instagram had to sell the craft.",
@@ -166,7 +175,15 @@ export const work: CaseStudy[] = [
       "Coordinated influencer features styled to each creator.",
     ],
     result: "One consistent visual identity across photography, video and influencers.",
-    slides: slides("hanan-jafry", [1, 2, 3, 4, 5], "Hanan Jafry"),
+    slides: slides("hanan-jafry", [4, 2, 3], "Hanan Jafry"),
+    reels: [
+      { id: "Cc9jXpSjAqB", label: "Influencer reel: Noor", note: "29K likes" },
+      { id: "Cck1XyBIXeq", label: "Influencer reel: Feeling festive", note: "8K likes" },
+      { id: "Cdnva6qgpyz", label: "Influencer reel: zarakhan", note: "3.9K likes" },
+      { id: "CjASoPfI0G1", label: "Brand reel: wedding season", note: "1.6K likes" },
+      { id: "Ci-I-Akopck", label: "Brand reel: crystal embroidery", note: "Sep 2022" },
+      { id: "CcOOi1puYxI", label: "Brand reel: launch teaser", note: "Apr 2022" },
+    ],
     card: "#7CE0C3",
     cardText: "#14141A",
   },
@@ -186,7 +203,7 @@ export const experience: Job[] = [
       "Created the brand identity and 41-page brand guidelines.",
       "Planned a six-platform social media strategy with a launch calendar and five content pillars.",
       "Led website SEO and speed fixes: SEO score 91 → 100, mobile speed 38 → 84, load time ~40s → 3.9s.",
-      "Built the CEO's personal brand across six platforms, and set up a pre-publish quality check.",
+      "Built the CEO's personal brand on LinkedIn, Instagram, Facebook and Threads, and set up a pre-publish quality check.",
     ],
   },
   {
