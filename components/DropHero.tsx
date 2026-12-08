@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type Matter from "matter-js";
 import { asset, site, work } from "@/lib/data";
+import { isMuted, pop, setMuted, thud, unlock, whoosh } from "@/lib/sound";
 
 /*
   The home "drop": the letters of the name fall into a pile, lie there for
@@ -65,7 +66,7 @@ export default function DropHero() {
       const gap = Math.max(4, W * 0.004);
       const total = lw.reduce((a, b) => a + b, 0) + gap * (letters.length - 1);
       let cx = (W - total) / 2;
-      const rowY = phone ? H * 0.34 : H * 0.4;
+      const rowY = phone ? Math.max(H * 0.36, 310) : Math.max(H * 0.4, 330);
 
       letters.forEach((el, i) => {
         const w = el.offsetWidth;
@@ -127,6 +128,7 @@ export default function DropHero() {
       // Native listeners decide "click or drag" instantly (Matter's own events
       // only fire on the next physics step, which is too late for a click).
       onDown = (e: PointerEvent) => {
+        unlock();
         downAt = { x: e.clientX, y: e.clientY };
         dragged.current = false;
         lastTouch = performance.now();
@@ -138,6 +140,7 @@ export default function DropHero() {
         }
       };
       onUp = (e: PointerEvent) => {
+        unlock();
         lastTouch = performance.now();
         if (dragged.current) return;
         const card = (e.target as HTMLElement).closest<HTMLAnchorElement>("[data-card]");
@@ -155,9 +158,27 @@ export default function DropHero() {
         }
       });
       M.Events.on(mc, "mouseup", () => (lastTouch = performance.now()));
+      const drag = M.Events.on as unknown as (o: object, n: string, cb: (e: { body: Matter.Body }) => void) => void;
+      drag(mc, "startdrag", () => pop());
+      drag(mc, "enddrag", (e) => {
+        if (e.body && e.body.speed > 4) whoosh(e.body.speed);
+      });
 
       }
+      // Landing sounds, only just after someone throws or shakes things.
+      const isLetter = new Set(items.filter((i) => i.letter).map((i) => i.body.id));
+      M.Events.on(engine, "collisionStart", (e) => {
+        if (!lastTouch || performance.now() - lastTouch > 3500) return;
+        e.pairs.forEach(({ bodyA, bodyB }) => {
+          const speed = Math.hypot(bodyA.velocity.x - bodyB.velocity.x, bodyA.velocity.y - bodyB.velocity.y);
+          thud(speed, isLetter.has(bodyA.id) || isLetter.has(bodyB.id));
+        });
+      });
+
       const onShake = () => {
+        unlock();
+        lastTouch = performance.now();
+        whoosh(30);
         release();
         items.forEach((i) =>
           M.Body.setVelocity(i.body, { x: (Math.random() - 0.5) * 30, y: -10 - Math.random() * 18 })
@@ -305,20 +326,42 @@ export default function DropHero() {
   );
 }
 
-// What I do, plus the two buttons recruiters need. Sits above the falling cards.
+// How to play with the page, plus the two buttons recruiters need.
 function Intro({ still }: { still?: boolean }) {
+  const [quiet, setQuiet] = useState(false);
+  useEffect(() => setQuiet(isMuted()), []);
+  const toggle = () => {
+    setMuted(!quiet);
+    if (quiet) {
+      unlock();
+      setTimeout(pop, 80);
+    }
+    setQuiet(!quiet);
+  };
   const btn =
     "pointer-events-auto touch-manipulation rounded-full border-2 border-ink px-4 py-2 text-sm font-semibold shadow-[3px_3px_0_#14141A] sm:text-base";
   return (
     <div className={`pointer-events-none z-30 ${still ? "" : "absolute left-4 right-4 top-[112px] sm:left-8 sm:top-24"}`}>
-      <p className="max-w-[34rem] text-base font-medium leading-snug text-white sm:text-xl">{site.homeLine}</p>
-      <div className="mt-3 flex flex-wrap items-center gap-3 font-sans">
+      {!still && (
+        <p className="font-display text-[1.7rem] font-extrabold leading-none tracking-tight text-white sm:text-4xl">
+          Grab anything. Throw it!
+        </p>
+      )}
+      <p className="mt-2 text-[15px] font-medium leading-snug text-white sm:text-lg">
+        Tap a card to open the project{still ? "." : ", or hit Shake."}
+      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-2.5 font-sans sm:gap-3">
         <Link href="/work/" className={`${btn} bg-lime text-ink`}>
           View work
         </Link>
         <a href={asset(site.cv)} target="_blank" rel="noreferrer" className={`${btn} bg-white text-ink`}>
           Download CV
         </a>
+        {!still && (
+          <button type="button" onClick={toggle} aria-label={quiet ? "Turn sound on" : "Turn sound off"} className={`${btn} bg-ink text-white`}>
+            {quiet ? "🔇" : "🔊"}
+          </button>
+        )}
         <span className="inline-flex items-center gap-1.5 rounded-full bg-lime px-2 py-0.5 text-[11px] font-semibold text-ink sm:hidden">
           <span className="h-1.5 w-1.5 rounded-full bg-ink" />
           Open to work
