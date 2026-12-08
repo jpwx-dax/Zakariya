@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type Matter from "matter-js";
-import { site, work } from "@/lib/data";
+import { asset, site, work } from "@/lib/data";
 
 /*
   The home "drop": the letters of the name fall into a pile, lie there for
@@ -259,7 +259,7 @@ export default function DropHero() {
         <p aria-hidden="true" className="font-display text-[17vw] font-extrabold leading-[0.85] tracking-tight text-lime">
           {site.dropWord}
         </p>
-        <p className="mt-4 text-lg text-white/85">{site.tagline}</p>
+        <div className="relative mt-4 h-44"><Intro still /></div>
         <div className="mt-8 grid grid-cols-2 gap-3">
           {work.map((c, i) => (
             <Card key={c.slug} c={c} i={i} />
@@ -270,19 +270,13 @@ export default function DropHero() {
   }
 
   return (
+    <>
     <section
       ref={box}
       className="relative h-full touch-none select-none overflow-hidden"
       aria-label="Zakariya Sayed. Grab and throw the cards, or click one to open the project."
     >
       <h1 className="sr-only">{site.name}</h1>
-      <p className="pointer-events-none absolute left-4 top-[120px] flex flex-wrap items-center gap-x-3 gap-y-1 font-serif text-base italic text-white/80 sm:left-10 sm:top-24 sm:text-xl">
-        <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-lime px-2 py-0.5 font-sans text-[11px] font-semibold not-italic text-ink sm:hidden">
-          <span className="h-1.5 w-1.5 rounded-full bg-ink" />
-          Open to work
-        </span>
-        grab · throw · tap a card to open it
-      </p>
       {letters.map((l, i) => (
         <div
           key={i}
@@ -306,6 +300,31 @@ export default function DropHero() {
         />
       ))}
     </section>
+    <Intro />
+    </>
+  );
+}
+
+// What I do, plus the two buttons recruiters need. Sits above the falling cards.
+function Intro({ still }: { still?: boolean }) {
+  const btn =
+    "pointer-events-auto touch-manipulation rounded-full border-2 border-ink px-4 py-2 text-sm font-semibold shadow-[3px_3px_0_#14141A] sm:text-base";
+  return (
+    <div className={`pointer-events-none z-30 ${still ? "" : "absolute left-4 right-4 top-[112px] sm:left-8 sm:top-24"}`}>
+      <p className="max-w-[34rem] text-base font-medium leading-snug text-white sm:text-xl">{site.homeLine}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-3 font-sans">
+        <Link href="/work/" className={`${btn} bg-lime text-ink`}>
+          View work
+        </Link>
+        <a href={asset(site.cv)} target="_blank" rel="noreferrer" className={`${btn} bg-white text-ink`}>
+          Download CV
+        </a>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-lime px-2 py-0.5 text-[11px] font-semibold text-ink sm:hidden">
+          <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+          Open to work
+        </span>
+      </div>
+    </div>
   );
 }
 

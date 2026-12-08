@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const c = getCase(params.slug);
   if (!c) return {};
-  return { title: `${c.brand}: ${c.title}`, description: c.challenge };
+  return { title: `${c.brand}: ${c.title}`, description: c.challenge, alternates: { canonical: `https://jpwx-dax.github.io/Zakariya/work/${c.slug}/` } };
 }
 
 const box = "rounded-3xl border-[3px] border-ink p-6 text-ink shadow-[6px_6px_0_#14141A] sm:p-8";
@@ -29,7 +29,7 @@ export default function CasePage({ params }: { params: { slug: string } }) {
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-6xl px-5 pb-20 pt-36 sm:px-8 sm:pt-32">
+      <main className="overflow-x-clip mx-auto max-w-6xl px-5 pb-20 pt-36 sm:px-8 sm:pt-32">
         <Link href="/work/" className="text-sm text-white/75 hover:text-white">
           ← All work
         </Link>
@@ -99,6 +99,31 @@ export default function CasePage({ params }: { params: { slug: string } }) {
           </div>
           <Gallery slides={c.slides} />
         </section>
+
+        {c.reels && (
+          <section className="mt-16">
+            <h2 className="font-display text-5xl font-extrabold tracking-tight">Watch the reels</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {c.reels.map((r) => (
+                <a
+                  key={r.id}
+                  href={`https://www.instagram.com/reel/${r.id}/`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-4 rounded-3xl border-[3px] border-ink bg-white p-5 text-ink shadow-[6px_6px_0_#14141A] transition hover:-translate-y-0.5"
+                >
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-ink" style={{ background: c.card }} aria-hidden="true">
+                    ▶
+                  </span>
+                  <span>
+                    <span className="block font-semibold leading-snug">{r.label}</span>
+                    <span className="mt-0.5 block text-sm text-ink/70">{r.note} · Instagram ↗</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         <div className="mt-10 flex flex-wrap gap-2">
           {c.tags.map((t) => (
