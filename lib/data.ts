@@ -14,7 +14,6 @@ export const site = {
   email: "imzakiu@gmail.com",
   phone: "+91 88284 85298",
   phoneHref: "+918828485298",
-  homeLine: "I build brands end to end: strategy, content, websites and ads. 6+ years, Mumbai.",
   location: "Mumbai, India",
   linkedin: "https://www.linkedin.com/in/zakariya-sayed-8b61941b2/",
   url: "https://jpwx-dax.github.io/Zakariya/",
