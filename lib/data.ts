@@ -247,8 +247,8 @@ export const ugc = {
   intro: "I model and create UGC for brands: restaurant films, product reels and everyday content that feels real.",
   role: "Model & UGC creator",
   films: [
-    { id: "1eaCD1UFmTUVAzBNoK-q4g-NCL_u4g62B", brand: "Amadeo", label: "Brand film" },
     { id: "1eVmLcojbQ7w9684SdwKUmqj8bexk5em_", brand: "Restaurant campaign", label: "Dining experience" },
+    { id: "1eaCD1UFmTUVAzBNoK-q4g-NCL_u4g62B", brand: "Amadeo", label: "Brand film" },
     { id: "1qL55ra1oAx7z3ydkxeIP_MupEbvHZDpz", brand: "Restaurant campaign", label: "Date night" },
     { id: "1VOrBDvdOlHHiZRB2krFHN0wsPeSDLQMw", brand: "Amadeo", label: "Brand film" },
   ],
