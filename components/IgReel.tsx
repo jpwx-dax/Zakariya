@@ -10,7 +10,7 @@ export default function IgReel({ id, brand, label, role, badge }: { id: string; 
           loading="lazy"
           scrolling="no"
           className="absolute"
-          style={{ width: "142.2%", left: "-21.1%", top: "-54px", height: "calc(100% + 400px)", border: 0, maxWidth: "none" }}
+          style={{ width: "145%", left: "-22.5%", top: "-54px", height: "calc(100% + 400px)", border: 0, maxWidth: "none" }}
         />
         {badge && (
           <span className="pointer-events-none absolute bottom-3 left-3 rounded-full border-2 border-ink bg-lime px-3 py-1 text-sm font-bold text-ink shadow-[3px_3px_0_#14141A]">
