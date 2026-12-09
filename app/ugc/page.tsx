@@ -29,6 +29,13 @@ export default function UgcPage() {
           </div>
           <UgcVideo {...lead} role={ugc.role} big />
         </div>
+        <h2 className="mt-20 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">On Flipkart</h2>
+        <div className="mt-8 grid grid-cols-2 gap-5 sm:gap-8 lg:grid-cols-3">
+          {ugc.flipkart.map((f) => (
+            <UgcVideo key={f.id} {...f} role={ugc.role} />
+          ))}
+        </div>
+
         <h2 className="mt-20 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">More films</h2>
         <div className="mt-8 grid grid-cols-2 gap-5 sm:gap-8 lg:grid-cols-3">
           {rest.map((f) => (

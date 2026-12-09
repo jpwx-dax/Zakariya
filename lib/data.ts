@@ -246,6 +246,16 @@ export const ugc = {
   title: "On camera",
   intro: "I model and create UGC for brands: restaurant films, product reels and everyday content that feels real.",
   role: "Model & UGC creator",
+  // Screen recordings from the Flipkart app, cropped on the page to hide the app's buttons.
+  flipkart: [
+    {
+      id: "1lkuCE6JNp0hxTkjX-V_W4SRvLld150v1",
+      brand: "Flipkart",
+      label: "Space glow-up hack",
+      badge: "1.7L views",
+      crop: { x: 0.0655, y: 0.1089, w: 0.7735, h: 0.634 },
+    },
+  ],
   films: [
     { id: "1eVmLcojbQ7w9684SdwKUmqj8bexk5em_", brand: "Restaurant campaign", label: "Dining experience" },
     { id: "1eaCD1UFmTUVAzBNoK-q4g-NCL_u4g62B", brand: "Amadeo", label: "Brand film" },
