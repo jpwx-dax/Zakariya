@@ -24,13 +24,6 @@ export const site = {
 
 export type Stat = { value: string; label: string };
 
-export const stats: Stat[] = [
-  { value: "6+", label: "years in marketing" },
-  { value: "2–3k", label: "chairs a month in Pepperfry orders" },
-  { value: "+40%", label: "social engagement for agency clients" },
-  { value: "₹50k", label: "Meta Ads budget run for Patanwala" },
-];
-
 export type Metric = { value: string; label: string };
 
 export type CaseStudy = {
