@@ -259,7 +259,12 @@ export const ugc = {
   films: [
     { id: "1eVmLcojbQ7w9684SdwKUmqj8bexk5em_", brand: "Restaurant campaign", label: "Dining experience" },
     { id: "1eaCD1UFmTUVAzBNoK-q4g-NCL_u4g62B", brand: "Amadeo", label: "Brand film" },
-    { id: "1qL55ra1oAx7z3ydkxeIP_MupEbvHZDpz", brand: "Restaurant campaign", label: "Date night" },
     { id: "1VOrBDvdOlHHiZRB2krFHN0wsPeSDLQMw", brand: "Amadeo", label: "Brand film" },
+    { id: "1qL55ra1oAx7z3ydkxeIP_MupEbvHZDpz", brand: "Restaurant campaign", label: "Date night" },
+  ],
+  // Reels Zakariya shot and edited himself, shown from Instagram.
+  made: [
+    { id: "Ch9yHjnjemH", brand: "Patanwala", label: "How paneer is made", badge: "3.3K likes" },
+    { id: "ChkM03XIkox", brand: "Patanwala", label: "Outlet sneak peek" },
   ],
 };
