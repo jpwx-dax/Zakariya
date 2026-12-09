@@ -186,6 +186,29 @@ export default function DropHero() {
       };
       window.addEventListener("drop:shake", onShake);
 
+      // Shaking the phone shakes the cards. iPhones need permission, asked on the first tap.
+      type DM = typeof DeviceMotionEvent & { requestPermission?: () => Promise<string> };
+      let lastJolt = 0;
+      const onMotion = (e: DeviceMotionEvent) => {
+        const a = e.accelerationIncludingGravity ?? e.acceleration;
+        if (!a) return;
+        const g = Math.hypot(a.x ?? 0, a.y ?? 0, a.z ?? 0);
+        const now = performance.now();
+        if (g > 24 && now - lastJolt > 900) {
+          lastJolt = now;
+          onShake();
+          try { navigator.vibrate?.(40); } catch {}
+        }
+      };
+      // Listen straight away (Android sends motion without asking); iPhones send it only once allowed.
+      window.addEventListener("devicemotion", onMotion);
+      const needsAsk = typeof DeviceMotionEvent !== "undefined" && typeof (DeviceMotionEvent as DM).requestPermission === "function";
+      const askOnce = () => {
+        window.removeEventListener("touchend", askOnce);
+        (DeviceMotionEvent as DM).requestPermission?.().catch(() => {});
+      };
+      if (needsAsk) window.addEventListener("touchend", askOnce);
+
       const ease = (t: number) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
 
       let raf = 0;
@@ -245,6 +268,8 @@ export default function DropHero() {
       cleanup = () => {
         cancelAnimationFrame(raf);
         window.removeEventListener("drop:shake", onShake);
+        window.removeEventListener("devicemotion", onMotion);
+        window.removeEventListener("touchend", askOnce);
         root.removeEventListener("pointerup", onUp, true);
         root.removeEventListener("pointerdown", onDown, true);
         root.removeEventListener("pointermove", onMove, true);
@@ -348,7 +373,7 @@ function Intro({ still }: { still?: boolean }) {
         </p>
       )}
       <p className="mt-2 text-[15px] font-medium leading-snug text-white sm:text-lg">
-        Tap a card to open the project{still ? "." : ", or hit Shake."}
+        Tap a card to open the project{still ? "." : ", or shake your phone."}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2.5 font-sans sm:gap-3">
         <Link href="/work/" className={`${btn} bg-lime text-ink`}>
