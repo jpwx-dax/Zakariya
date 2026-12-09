@@ -126,8 +126,8 @@ export const work: CaseStudy[] = [
     metrics: [{ value: "₹50k", label: "Meta Ads budget managed" }],
     slides: slides("patanwala", [1, 4, 5, 6, 3], "Patanwala"),
     reels: [
-      { id: "Ch9yHjnjemH", label: "Brand reel", note: "3.2K likes" },
-      { id: "ChkM03XIkox", label: "Goregaon outlet sneak peek", note: "Aug 2022" },
+      { id: "Ch9yHjnjemH", label: "Brand reel, shot and edited by me", note: "3.2K likes" },
+      { id: "ChkM03XIkox", label: "Outlet sneak peek, shot and edited by me", note: "Aug 2022" },
     ],
     card: "#FFD23F",
     cardText: "#14141A",
