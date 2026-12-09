@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Saf's32 Dental Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, calm and premium: the Dentelle template, re-coloured for Saf's32
+   IDEA a premium dental studio site: huge condensed serif with italic accents, airy cream bands
+   PICTURE a large glossy molar rising out of a gold-to-cream sky, as in the template's hero
+   COLOUR cream #fbf8f1 ground, beige band #f1e8da, logo gold #a8916f, deep brown ink #241a12, near-black brown footer
+   TYPE Instrument Serif (display, italic accents) + Instrument Sans
+   LAYOUT hero centred over the tooth; sections alternate centred statements and left-title / right-content splits; phone stacks */
+:root{color-scheme:light;--bg:#fbf8f1;--band:#f1e8da;--ink:#241a12;--muted:#6e5f4e;--soft:#a99a86;--gold:#a8916f;--gold2:#c9b48f;--dark:#1d1611;--line:#e4d9c8}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1.02;margin:0}
+em{font-style:italic}
+p{margin:0}a{color:inherit}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin:0 auto}
+.eye{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);margin-bottom:14px}.eye::before{content:"✳";color:var(--gold)}
+h2{font-size:clamp(40px,5.4vw,68px)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--dark);color:#fbf8f1;font-weight:500;font-size:15px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.pill:hover{background:#3a2c20}.pill.light{background:#fbf8f1;color:var(--ink)}.pill.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pill::after{content:"→";font-size:14px}
+header{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(18px + env(safe-area-inset-top,0px)) max(5vw,16px) 18px}
+header .wrap{display:flex;align-items:center;gap:20px;max-width:1240px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;color:#fff}
+.logo b{font:400 26px/1 "Instrument Serif",serif}.logo small{display:block;font-size:9.5px;letter-spacing:.08em;opacity:.85}
+nav{display:flex;gap:24px}nav a{color:#fff;text-decoration:none;font-size:15px;opacity:.9}nav a:hover{opacity:1}
+.hero{position:relative;margin-top:calc(-1*env(safe-area-inset-top,0px));background:linear-gradient(180deg,#8a7252 0%,#a8916f 30%,#d3c09f 62%,#efe5d4 84%,var(--bg) 100%);text-align:center;color:#fff;overflow:hidden;padding-top:calc(env(safe-area-inset-top,0px) + 150px)}
+.hero h1{font-size:clamp(58px,9vw,124px);line-height:.92}
+.hero p{max-width:30em;margin:22px auto 30px;font-size:17px;opacity:.92}
+.hero .rate{font-size:14px;margin-top:18px;opacity:.9}
+.tooth{display:block;width:min(560px,86vw);margin:40px auto 0;height:auto}
+.about{text-align:center}
+.about h2{margin-bottom:50px}
+.about .big{font:400 clamp(26px,3vw,38px)/1.2 "Instrument Serif",serif;color:#5a4b3c;max-width:24em;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(56px,7vw,100px)}
+.stats div{padding:40px 12px;border-left:1px solid var(--line)}.stats div:first-child{border-left:0}
+.stats b{display:block;font:italic 400 clamp(64px,8vw,112px)/1 "Instrument Serif",serif;white-space:nowrap}.stats span{color:var(--muted);font-size:16px}
+.sol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:start;margin-top:56px}
+.probs{list-style:none;margin:0;padding:0}
+.probs button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;font:400 clamp(38px,4.6vw,60px)/1.5 "Instrument Serif",serif;color:#b8ab99;transition:color .2s}
+.probs button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);opacity:0;transition:opacity .2s}
+.probs button[aria-pressed=true]{color:var(--ink)}.probs button[aria-pressed=true]::before{opacity:1}
+.probs button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.scard{position:sticky;top:24px;background:var(--band);border-radius:28px;overflow:hidden}
+.scard .vis{background:linear-gradient(180deg,#f7f1e6,#e9dcc6);aspect-ratio:1.15/1;display:grid;place-items:center}
+.scard .vis svg{width:84%;height:auto}
+.scard .txt{padding:26px 30px 32px}.scard h3{font-size:28px;margin-bottom:10px}.scard p{font:400 22px/1.3 "Instrument Serif",serif;color:#3d3125}
+.scard .meta{font:14px "Instrument Sans";color:var(--muted);margin-top:14px}
+.alt{background:var(--band)}
+.svc-head{max-width:30em}.svc-head h2{font-size:clamp(30px,3.4vw,44px)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:48px}.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.count{font:400 clamp(56px,6vw,84px)/1 "Instrument Serif",serif;white-space:nowrap}.count span{color:var(--soft)}
+.slide h3{font-size:clamp(56px,6.6vw,92px);line-height:.95}.slide p{color:var(--muted);margin-top:14px;max-width:22em}.slide .meta{margin-top:10px;font-size:14px;color:var(--ink);font-weight:500}
+.slide .img{aspect-ratio:.76/1;border-radius:22px;background:linear-gradient(160deg,#c9b48f,#8a7252);display:grid;place-items:center;position:relative;overflow:hidden}
+.slide .img svg{width:58%;height:auto}
+.slide .img i{position:absolute;left:20px;bottom:16px;font:italic 400 22px "Instrument Serif",serif;color:#fff;opacity:.9}
+.ctrl{display:flex;gap:10px;margin-top:36px}
+.ctrl button{width:46px;height:46px;border-radius:12px;border:0;background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}.ctrl button:hover{background:#fff}
+.alt .ctrl button{background:var(--bg)}
+.proc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:48px;margin-top:48px}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.steps li{border-bottom:1px solid var(--line);padding:16px 0;font:400 26px "Instrument Serif",serif;color:var(--ink)}.steps li::before{content:"→ ";color:var(--gold)}
+.pcards{display:grid;gap:28px}
+.pcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:start}
+.pcard .img{aspect-ratio:1/1.05;border-radius:22px;background:linear-gradient(160deg,#efe4d1,#d8c6a6);display:grid;place-items:center;font:italic 400 140px/1 "Instrument Serif",serif;color:#fff}
+.pcard small{font-size:14px;color:var(--muted)}.pcard h3{font-size:clamp(30px,3vw,40px);margin:8px 0 14px}.pcard p{color:var(--muted)}
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px;align-items:center;margin-top:48px}
+.portrait{aspect-ratio:.82/1;border-radius:24px;background:linear-gradient(170deg,#d9c7a8,#a8916f);display:grid;place-items:center;text-align:center;color:#fff}
+.portrait b{display:block;font:italic 400 120px/1 "Instrument Serif",serif}.portrait span{font-size:14px;opacity:.9}
+.team h3{font-size:36px}.team .role{color:var(--muted);margin:6px 0 22px}
+blockquote{margin:0 0 26px;font:400 clamp(24px,2.4vw,30px)/1.25 "Instrument Serif",serif}
+.prom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}.prom b{display:block;font:400 22px "Instrument Serif",serif}.prom span{color:var(--muted);font-size:15px}
+.tst{text-align:center}.tst .sub{color:var(--muted);max-width:28em;margin:14px auto 0}
+.rv{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:48px;padding-inline:max(0px,calc(50% - 280px));text-align:left}.rv::-webkit-scrollbar{display:none}
+.rc{flex:0 0 min(560px,88%);scroll-snap-align:center;background:var(--band);border-radius:24px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:320px}
+.rc q{font:400 clamp(21px,2.2vw,26px)/1.3 "Instrument Serif",serif;quotes:"\201C" "\201D"}
+.rc .who{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.rc .who b{font:italic 400 26px "Instrument Serif",serif}.rc .who span{font-size:14px;color:var(--muted)}
+.stars{color:var(--gold);letter-spacing:3px;font-size:15px}
+.tst .ctrl{justify-content:center}
+.faq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:56px}
+.need{margin-top:80px}.need .ico{width:64px;height:64px;border-radius:12px;background:var(--band);display:grid;place-items:center;margin-bottom:14px}.need b{font:400 24px "Instrument Serif",serif;display:block}.need p{color:var(--muted);margin:4px 0 16px;max-width:16em}
+details{border-bottom:1px solid var(--line);padding:22px 0}details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font:400 24px/1.2 "Instrument Serif",serif}details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font:300 26px/1 "Instrument Sans";color:var(--ink)}details[open] summary::after{content:"−"}details p{color:var(--muted);margin-top:12px;max-width:36em}
+.reach{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:56px}
+.reach .lead{color:var(--muted);margin:14px 0 40px;max-width:20em}
+.reach dl{margin:0}.reach dt{font-size:14px;color:var(--muted);margin-top:22px}.reach dd{margin:4px 0 0;font:400 22px/1.25 "Instrument Serif",serif}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500}label.full{grid-column:1/-1}
+input,select,textarea{font:16px "Instrument Sans",sans-serif;padding:14px 18px;border-radius:999px;border:1px solid transparent;background:var(--band);color:var(--ink);width:100%;appearance:none}
+textarea{border-radius:20px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.done{grid-column:1/-1;background:var(--band);border-radius:24px;padding:32px;text-align:center}.done h3{font-size:36px}.done p{color:var(--muted);margin:10px auto 20px;max-width:26em}
+.visit{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:56px;margin-top:48px}
+.checks{list-style:none;padding:0;margin:24px 0 0}.checks li{padding:6px 0;color:var(--muted)}.checks li::before{content:"✓  ";color:var(--ink)}
+.front{border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#f3ebdd,#e6d7bd)}.front svg{display:block;width:100%;height:auto}
+.addr{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-top:24px}.addr p{font:400 clamp(22px,2.2vw,28px)/1.2 "Instrument Serif",serif;max-width:20em}
+footer{background:var(--dark);color:#f3ebdd;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;font-size:15px}.fcols b{display:block;font-weight:500;color:#a99a86;margin-bottom:12px;font-size:14px}.fcols a{display:block;text-decoration:none;padding:3px 0}
+.word{font:400 clamp(90px,21vw,300px)/.9 "Instrument Serif",serif;color:#3a2e24;text-align:center;margin:60px 0 30px;white-space:nowrap;letter-spacing:-.02em}
+.fbot{border-top:1px solid #3a2e24;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:13px;color:#a99a86}
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:7;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+@media(max-width:900px){nav{display:none}.sol,.proc,.team,.faq,.reach,.visit{grid-template-columns:minmax(0,1fr)}.slide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slide .count{grid-column:1/-1;order:-1}.scard{position:static}.need{margin-top:28px}}
+@media(max-width:600px){.hero{padding-top:calc(env(safe-area-inset-top,0px) + 120px)}.stats{grid-template-columns:minmax(0,1fr)}.stats div{border-left:0;border-top:1px solid var(--line);padding:24px 0}.stats div:first-child{border-top:0}.slide{grid-template-columns:minmax(0,1fr)}.slide .img{aspect-ratio:1.3/1}.pcard{grid-template-columns:minmax(0,1fr);gap:16px}.pcard .img{aspect-ratio:2/1;font-size:90px}.prom,form{grid-template-columns:minmax(0,1fr)}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.logo small{display:none}header .pill{padding:10px 16px}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Saf's32 home">
+    <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14c0-6 6-8 12-5 6-3 12-1 12 5 0 6-3 9-4 15-1 6-5 6-6 0l-2-6-2 6c-1 6-5 6-6 0-1-6-4-9-4-15z"/><path d="M8 3v8M4 7h8"/></svg>
+    <span><b>Saf's 32</b><small>MULTISPECIALITY DENTAL CLINIC</small></span>
+  </a>
+  <nav><a href="#about">About</a><a href="#services">Services</a><a href="#doctor">Doctor</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+  <a class="pill light" href="#contact">Book</a>
+</div></header>
+
+<section class="hero band" id="top" style="padding-bottom:0">
+  <h1>Your Smile<br><em>Deserves</em> Gentle <em>Care</em></h1>
+  <p>Painless root canals, implants and smile restorations by Dr. Suhema Fakih in Kurla West, Mumbai.</p>
+  <a class="pill light" href="#contact">Book An Appointment</a>
+  <div class="rate">★★★★★ &nbsp;5.0 from 102+ Google reviews</div>
+  <svg class="tooth" viewBox="0 0 400 420" role="img" aria-label="Glossy white molar">
+    <defs>
+      <linearGradient id="root" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe3cb"/><stop offset="1" stop-color="#d8c39c"/></linearGradient>
+      <linearGradient id="crown" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f4f1ec"/><stop offset="1" stop-color="#cfc8be"/></linearGradient>
+      <radialGradient id="gl" cx=".35" cy=".3" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M80 170C66 100 112 52 160 70C184 52 216 52 240 70C288 52 334 100 320 170C314 205 304 222 300 250C294 300 288 350 262 392C248 412 230 400 228 370C224 330 216 300 200 292C184 300 176 330 172 370C170 400 152 412 138 392C112 350 106 300 100 250C96 222 86 205 80 170Z" fill="url(#root)"/>
+    <path d="M182 300C172 320 170 350 168 372" stroke="#c7b088" stroke-width="3" fill="none" opacity=".5"/>
+    <path d="M80 170C66 100 112 52 160 70C184 52 216 52 240 70C288 52 334 100 320 170C314 205 306 222 302 244C270 262 240 250 200 258C160 250 130 262 98 244C94 222 86 205 80 170Z" fill="url(#crown)"/>
+    <path d="M98 244C130 262 160 250 200 258C240 250 270 262 302 244" stroke="#e4dccd" stroke-width="4" fill="none"/>
+    <path d="M160 70C176 92 186 104 200 104C214 104 224 92 240 70" stroke="#ddd6cb" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M200 104C198 130 196 150 200 170" stroke="#e6e0d7" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="150" cy="130" rx="62" ry="54" fill="url(#gl)"/>
+    <ellipse cx="270" cy="112" rx="26" ry="16" fill="#fff" opacity=".75" transform="rotate(-20 270 112)"/>
+    <path d="M300 140C306 170 302 196 292 214" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+  </svg>
+</section>
+
+<section class="band about" id="about"><div class="wrap">
+  <span class="eye">About Us</span>
+  <h2>Gentle, Honest &amp; <em>Painless</em></h2>
+  <p class="big">A multispeciality dental clinic in Kurla West where every step is explained before it begins. Conservative care, gentle anaesthesia, and a follow-up call after every treatment.</p>
+  <div class="stats">
+    <div><b>5.0</b><span>Google Rating</span></div>
+    <div><b>102+</b><span>Five-Star Reviews</span></div>
+    <div><b>11+</b><span>Years of Experience</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <span class="eye">Dental Solution</span>
+  <h2 style="font-size:clamp(30px,3.4vw,44px)">No Matter The Concern,<br>We Craft Your Plan.</h2>
+  <div class="sol">
+    <ul class="probs" id="probs"></ul>
+    <div class="scard" aria-live="polite"><div class="vis" id="svis"></div><div class="txt"><h3 id="sh"></h3><p id="sp"></p><div class="meta" id="sm"></div></div></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="services"><div class="wrap">
+  <div class="svc-head"><span class="eye">Services</span><h2>From Prevention To Transformation, Every Treatment Is Designed Around Your Long-Term Oral Health.</h2></div>
+  <div class="slides" id="slides" tabindex="0" aria-label="Treatments"></div>
+  <div class="ctrl"><button type="button" id="sPrev" aria-label="Previous treatment">←</button><button type="button" id="sNext" aria-label="Next treatment">→</button></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="eye">Process</span>
+  <h2>Three Steps. <em>Zero Stress.</em></h2>
+  <div class="proc">
+    <ul class="steps"><li>Reserve Your Visit</li><li>Understand Your Plan</li><li>Heal With Follow-Up</li></ul>
+    <div class="pcards">
+      <div class="pcard"><div class="img">1</div><div><small>Reserve Your Visit</small><h3>Book In Under A Minute</h3><p>Send a request online or on WhatsApp, or simply call. Reception confirms your slot promptly.</p></div></div>
+      <div class="pcard"><div class="img">2</div><div><small>Understand Your Plan</small><h3>Every Step, Explained First</h3><p>Dr. Suhema walks you through your X-rays and diagnosis in plain language before any treatment begins.</p></div></div>
+      <div class="pcard"><div class="img">3</div><div><small>Heal With Follow-Up</small><h3>We Call To Check On You</h3><p>After treatment, our team calls to make sure you are healing well and to answer any questions.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="doctor"><div class="wrap">
+  <span class="eye">Meet the Doctor</span>
+  <h2>The Hands Behind<br><em>Your Smile.</em></h2>
+  <div class="team">
+    <div class="portrait"><div><b>SF</b><span>Photo to be added</span></div></div>
+    <div>
+      <h3>Dr. Suhema Fakih</h3>
+      <p class="role">BDS (Mumbai) · Chief Dental Surgeon &amp; Founder · Rotary Endodontics, Implants &amp; Smile Design</p>
+      <blockquote>"I believe in treating patients with deep empathy, honest non-commercial medical advice, and explaining every single step of treatment beforehand so that every visit is calm, pain-free, and reassuring."</blockquote>
+      <div class="prom">
+        <div><b>Step-by-step transparency</b><span>Diagnosis explained in plain language.</span></div>
+        <div><b>Conservative dentistry</b><span>Natural tooth preserved wherever possible.</span></div>
+        <div><b>Gentle anaesthesia</b><span>Modern rotary tools, calm visits.</span></div>
+        <div><b>Follow-up care</b><span>A call after every treatment.</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band tst" id="reviews"><div class="wrap">
+  <span class="eye">Testimonials</span>
+  <h2>Stories By <em>Patients</em></h2>
+  <p class="sub">Verified Google reviews from patients treated at Saf's32, Kurla West.</p>
+  <div class="rv" id="rv" tabindex="0"></div>
+  <div class="ctrl"><button type="button" id="rPrev" aria-label="Previous review">←</button><button type="button" id="rNext" aria-label="Next review">→</button></div>
+</div></section>
+
+<section class="band alt"><div class="wrap faq">
+  <div>
+    <span class="eye">Question &amp; Answer</span>
+    <h2>Frequently Asked<br><em>Questions</em></h2>
+    <div class="need"><div class="ico"><svg width="30" height="30" viewBox="0 0 40 40" fill="none" stroke="#a8916f" stroke-width="2.2" stroke-linejoin="round"><path d="M8 14c0-6 6-8 12-5 6-3 12-1 12 5 0 6-3 9-4 15-1 6-5 6-6 0l-2-6-2 6c-1 6-5 6-6 0-1-6-4-9-4-15z"/></svg></div><b>Need Care?</b><p>Toothache or a broken tooth? Call for a same-day evaluation.</p><a class="pill" href="tel:09137199724">091371 99724</a></div>
+  </div>
+  <div id="faq"></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap reach">
+  <div>
+    <span class="eye">Reach Us</span>
+    <h2>One Step <em>Away.</em></h2>
+    <p class="lead">Request your appointment online or drop by the clinic, whichever works best for you.</p>
+    <dl>
+      <dt>Phone</dt><dd>091371 99724</dd>
+      <dt>Opening Hours</dt><dd>Mon – Sat: 10 AM – 9 PM<br>Sunday: by appointment</dd>
+    </dl>
+  </div>
+  <div><form id="form">
+    <label>Full Name*<input id="f-name" required placeholder="Enter your name" autocomplete="name"></label>
+    <label>Phone*<input id="f-phone" required type="tel" inputmode="tel" placeholder="Enter your phone number" autocomplete="tel"></label>
+    <label class="full">Treatment*<select id="f-tx"></select></label>
+    <label>Date*<input id="f-date" required type="date"></label>
+    <label>Time*<select id="f-slot"><option>Morning (10 AM – 1 PM)</option><option>Afternoon (2 PM – 5 PM)</option><option>Evening (5 PM – 9 PM)</option></select></label>
+    <label class="full">Message<textarea id="f-note" rows="4" placeholder="Symptoms or anything we should know"></textarea></label>
+    <div class="full"><button class="pill" type="submit">Confirm Booking</button></div>
+  </form>
+  <div id="done" hidden></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <span class="eye">Visit Us</span>
+  <h2>Visit <em>Our Clinic</em></h2>
+  <div class="visit">
+    <div><p style="color:var(--muted)">We warmly welcome you to the clinic on New Mill Road, Kurla West.</p><ul class="checks"><li>Near Tanaji Chowk, Ambedkar Nagar</li><li>Ground floor, B wing</li><li>Evening appointments till 9 PM</li></ul></div>
+    <div>
+      <div class="front"><svg viewBox="0 0 800 360" role="img" aria-label="Illustration of the clinic front">
+        <rect x="120" y="70" width="560" height="290" fill="#fbf8f1"/><rect x="120" y="70" width="560" height="56" fill="#a8916f"/>
+        <text x="400" y="108" text-anchor="middle" font-family="Instrument Serif,serif" font-size="30" fill="#fff">Saf's 32 · Multispeciality Dental Clinic</text>
+        <rect x="170" y="160" width="220" height="200" fill="#d9ccb6"/><rect x="182" y="172" width="196" height="188" fill="#efe6d6"/><line x1="280" y1="172" x2="280" y2="360" stroke="#d9ccb6" stroke-width="4"/>
+        <rect x="430" y="160" width="200" height="130" rx="6" fill="#d9ccb6"/><rect x="442" y="172" width="176" height="106" fill="#efe6d6"/>
+        <path d="M500 205c0-9 9-12 18-8 9-4 18-1 18 8 0 9-4 14-6 23-1 9-7 9-9 0l-3-9-3 9c-1 9-7 9-9 0-1-9-6-14-6-23z" fill="none" stroke="#a8916f" stroke-width="3"/>
+        <rect x="0" y="352" width="800" height="8" fill="#cdbb9c"/>
+        <circle cx="70" cy="300" r="46" fill="#b9a57f"/><rect x="66" y="300" width="8" height="56" fill="#8a7252"/><circle cx="730" cy="290" r="54" fill="#c9b48f"/><rect x="726" y="290" width="8" height="66" fill="#8a7252"/>
+      </svg></div>
+      <div class="addr"><p>Shop G01, B wing, Mass U Foria Bldg, New Mill Rd, Kurla West, Mumbai 400070</p><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Saf's32+Dental+Clinic+Mass+U+Foria+New+Mill+Rd+Kurla+West">Open Google Maps</a></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-bottom:28px"><div class="wrap">
+  <div class="fcols">
+    <div><b>Main</b><a href="#top">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#doctor">Doctor</a><a href="#contact">Contact</a></div>
+    <div><b>Treatments</b><a href="#services">Root Canal &amp; Caps</a><a href="#services">Implants</a><a href="#services">Crowns &amp; Bridges</a><a href="#services">Whitening</a></div>
+    <div><b>Social</b><a href="https://www.instagram.com/safs32_saf/">Instagram</a><a href="https://wa.me/919137199724">WhatsApp</a></div>
+    <div><b>Contact</b><span>091371 99724</span><br><span>Mon – Sat, 10 AM – 9 PM</span></div>
+  </div>
+  <div class="word">Saf's 32</div>
+  <div class="fbot"><span>© 2026 Saf's32 Multispeciality Dental Clinic</span><span>Draft preview: photos to be added</span><span>Kurla West, Mumbai</span></div>
+</div></footer>
+
+<a class="wa" href="https://wa.me/919137199724" aria-label="Chat on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg></a>
+
+<script>
+{
+const TX=[
+ ["Painless Root","Canal & Caps","Rotary root canal that relieves pain fast and saves your natural tooth, finished with a warranty-backed cap.","45–60 min per session"],
+ ["Dental","Implants","Gentle extractions and permanent, natural-looking implants that restore full biting power.","Consultation + phased care"],
+ ["Trauma &","Front Teeth","Urgent care for broken, chipped or knocked-out front teeth, colour-matched to your smile.","Same-day consultation"],
+ ["Crowns &","Bridges","Zirconia and E-Max ceramic crowns, digitally shade-matched and backed by warranty.","2–3 visits"],
+ ["Teeth","Whitening","Clinically supervised, enamel-safe whitening, up to 4–8 shades brighter in one visit.","45–60 min"],
+ ["Cleaning &","Scaling","Ultrasonic scaling and polishing to remove tartar, plaque and stubborn stains.","30–45 min"],
+ ["Check-ups &","Prevention","Thorough examinations, digital diagnostics and honest advice with no unnecessary treatment.","30–45 min"],
+ ["Children &","Family Care","Kind, reassuring care for children and adults, with fluoride and sealants for prevention.","30–45 min"]];
+const PROBS=[
+ ["Tooth Pain","pain","A painless rotary root canal finds the root cause, relieves the pain fast and saves your natural tooth.",0],
+ ["Broken Tooth","chip","Chipped or broken after an injury? Same-day care, with a repair colour-matched to your smile.",2],
+ ["Missing Tooth","gap","An implant or bridge gives you a permanent, natural-looking replacement, so you can eat and smile freely.",1],
+ ["Stained Smile","stain","Tea, coffee and paan stains lift with professional whitening, safely and under the doctor's supervision.",4],
+ ["Bleeding Gums","gum","Ultrasonic scaling removes tartar below the gum line, stops the bleeding and lets gums heal.",5],
+ ["Weak Tooth","crown","A heavily filled or cracked tooth is protected with a zirconia or ceramic crown that comes with warranty.",3],
+ ["Child's Teeth","kid","Gentle, fear-free first visits, with fluoride and sealants to keep young teeth healthy.",7]];
+const REV=[
+ ["I had a wonderful experience with Dr. Shuema. She is truly different because she genuinely cares about her patients. She is not money-minded at all. She explained everything clearly and made me feel comfortable.","Aqsa Kausar Shaikh","Comprehensive Care"],
+ ["Got rootcanal and cap done with dr suhema. very painless work. only clinic which gives followup call to patients after treatment as well. good work. keep it up dr.","Ibrahim Shaikh","Root Canal & Cap"],
+ ["Got front tooth replaced after trauma, painless root canal and very nice cap. Good work dr Suhema. Highly recommend. Reasonable and warranty work.","Tufail Khan","Front Tooth After Trauma"],
+ ["The service experienced at saf32 dental clinic was very good. The cleanliness, staff and service was perfect. Had undergone tooth extraction and implant which was done very well.. Thank you @ Dr suhema fakih.","Sajida Tabani","Extraction & Implant"],
+ ["It's rare to find a dentist who is both highly skilled and genuinely caring. Dr. Suhema at Saf's32 made my entire experience comfortable and reassuring. The results exceeded my expectations.","Hassan Khan","Multispeciality Care"],
+ ["The staff was friendly, welcoming, and professional from the moment I arrived. The Dr explained every step of the treatment clearly, making me feel comfortable and at ease. The clinic was clean, modern, and well-maintained.","Hanzala Ajmeri","General Dentistry"]];
+const FAQ=[
+ ["Does a root canal hurt?","It is done under gentle local anaesthesia with modern rotary instruments, so most patients feel little or no pain. Many of our reviews mention how painless it was."],
+ ["How many visits will my treatment take?","A root canal session takes 45–60 minutes; crowns and bridges usually need 2–3 visits. Your exact plan is explained at the first consultation."],
+ ["How much will it cost?","Cost depends on the diagnosis. Dr. Suhema explains the options and charges before starting, with no unnecessary treatment."],
+ ["Do caps and crowns come with a warranty?","Yes, crowns and caps are provided with warranty. Ask at the clinic about the terms for your crown type."],
+ ["Do you treat children?","Yes. We offer gentle, reassuring care for children and teens, including fluoride applications and sealants."],
+ ["Are you open on Sunday?","Sundays are by prior appointment. Call 091371 99724 to arrange a visit."],
+ ["What should I do in a dental emergency?","For severe pain, swelling, trauma or a broken tooth, call the clinic directly for a same-day evaluation."]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tw=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.32}" fill="${f||'#fffdf8'}" stroke="#d6c7ad" stroke-width="1.5"/>`;
+const smile=k=>{const xs=[62,106,148,190,232,274,316],ws=[38,40,40,40,40,40,38],hs=[62,70,80,86,80,70,62];
+ let gum=k==='gum'?'#c9474f':'#e6a3a0',t='';
+ xs.forEach((x,i)=>{if(k==='gap'&&i===2)return;let f=k==='stain'?(i%2?'#ead7a6':'#e3cc94'):'#fffdf8';
+  t+=tw(x,96,ws[i],hs[i],f);
+  if(k==='chip'&&i===3)t+=`<path d="M${x+18} ${96+hs[i]+1}l10 -16 12 16z" fill="#c98f86"/>`;
+  if(k==='crown'&&i===4)t+=`<rect x="${x}" y="96" width="${ws[i]}" height="${hs[i]}" rx="12" fill="none" stroke="#a8916f" stroke-width="4"/>`;});
+ let extra='';
+ if(k==='pain')extra=`<path d="M212 30l-16 34h16l-12 30 32-42h-18l14-22z" fill="#a8916f"/>`;
+ if(k==='gum')extra=[110,160,206,250].map(x=>`<circle cx="${x}" cy="${100+(x%3)*2}" r="5" fill="#b0303a"/>`).join('');
+ if(k==='kid')extra=`<path d="M60 40 l10 -12 10 12 -10 12z M320 34 l8 -10 8 10 -8 10z" fill="#c9b48f"/>`;
+ if(k==='stain')extra='';
+ return `<svg viewBox="0 0 420 240" aria-hidden="true"><path d="M30 92 Q210 60 390 92 L390 110 Q210 86 30 110Z" fill="${gum}"/>${t}<path d="M40 190 Q210 240 380 190" stroke="#cbb899" stroke-width="6" fill="none" stroke-linecap="round"/>${extra}</svg>`};
+const probs=document.getElementById('probs');
+probs.innerHTML=PROBS.map(p=>`<li><button type="button">${esc(p[0])}</button></li>`).join('');
+const pick=i=>{const p=PROBS[i],t=TX[p[3]];[...probs.querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ document.getElementById('svis').innerHTML=smile(p[1]);document.getElementById('sh').textContent=t[0]+' '+t[1];document.getElementById('sp').textContent=p[2];document.getElementById('sm').textContent='Typical time: '+t[3];};
+probs.querySelectorAll('button').forEach((b,i)=>{b.onclick=()=>pick(i);b.onmouseenter=()=>pick(i)});pick(0);
+const icon='<svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M8 14c0-6 6-8 12-5 6-3 12-1 12 5 0 6-3 9-4 15-1 6-5 6-6 0l-2-6-2 6c-1 6-5 6-6 0-1-6-4-9-4-15z"/></svg>';
+const n=TX.length,pad=v=>String(v).padStart(2,'0');
+const slides=document.getElementById('slides');
+slides.innerHTML=TX.map((t,i)=>`<div class="slide"><div class="count">${pad(i+1)}<span>—</span>${pad(n)}</div><div><h3>${esc(t[0])}<br><em>${esc(t[1])}</em></h3><p>${esc(t[2])}</p><div class="meta">${t[3]}</div></div><div class="img">${icon}<i>Saf's 32</i></div></div>`).join('');
+const step=(el,d)=>el.scrollBy({left:d*el.clientWidth,behavior:'smooth'});
+document.getElementById('sPrev').onclick=()=>step(slides,-1);document.getElementById('sNext').onclick=()=>step(slides,1);
+slides.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(slides,1);e.preventDefault()}if(e.key==='ArrowLeft'){step(slides,-1);e.preventDefault()}});
+const rv=document.getElementById('rv');
+rv.innerHTML=REV.map(r=>`<div class="rc"><div><div class="stars">★★★★★</div><q style="display:block;margin-top:14px">${esc(r[0])}</q></div><div class="who"><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></div>`).join('');
+const rstep=d=>{const c=rv.firstElementChild.getBoundingClientRect().width+18;rv.scrollBy({left:d*c,behavior:'smooth'})};
+document.getElementById('rPrev').onclick=()=>rstep(-1);document.getElementById('rNext').onclick=()=>rstep(1);
+rv.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){rstep(1);e.preventDefault()}if(e.key==='ArrowLeft'){rstep(-1);e.preventDefault()}});
+document.getElementById('faq').innerHTML=FAQ.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+document.getElementById('f-tx').innerHTML='<option>Not sure, need a check-up</option>'+TX.map(t=>`<option>${esc(t[0]+' '+t[1])}</option>`).join('');
+const d=new Date();document.getElementById('f-date').min=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const form=document.getElementById('form'),done=document.getElementById('done');
+form.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+ const msg=`Hello Saf's32, I'd like to book an appointment.\nName: ${v('f-name')}\nPhone: ${v('f-phone')}\nTreatment: ${v('f-tx')}\nDate: ${v('f-date')}\nTime: ${v('f-slot')}${v('f-note')?'\nMessage: '+v('f-note'):''}`;
+ done.innerHTML=`<div class="done"><h3>Almost <em>done.</em></h3><p></p><a class="pill" href="https://wa.me/919137199724?text=${encodeURIComponent(msg)}">Send on WhatsApp</a><p style="margin-top:14px"><a href="#contact" id="again">Edit request</a></p></div>`;
+ done.querySelector('p').textContent=`${v('f-name')}, send your request for ${v('f-date')} to the clinic on WhatsApp. Reception will confirm your slot.`;
+ form.hidden=true;done.hidden=false;
+ document.getElementById('again').onclick=ev=>{ev.preventDefault();form.hidden=false;done.hidden=true}});
+}
+</script>
+</body>
+</html>
