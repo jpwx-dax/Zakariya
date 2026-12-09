@@ -48,7 +48,7 @@ export default function UgcVideo({
           </button>
         )}
         {badge && (
-          <span className="pointer-events-none absolute left-3 top-3 rounded-full border-2 border-ink bg-lime px-3 py-1 text-sm font-bold text-ink shadow-[3px_3px_0_#14141A]">
+          <span className="pointer-events-none absolute bottom-3 left-3 rounded-full border-2 border-ink bg-lime px-3 py-1 text-sm font-bold text-ink shadow-[3px_3px_0_#14141A]">
             {badge}
           </span>
         )}
