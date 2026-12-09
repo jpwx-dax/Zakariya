@@ -3,6 +3,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import UgcVideo from "@/components/UgcVideo";
+import IgReel from "@/components/IgReel";
 import { ugc } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -29,17 +30,23 @@ export default function UgcPage() {
           </div>
           <UgcVideo {...lead} role={ugc.role} big />
         </div>
-        <h2 className="mt-20 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">On Flipkart</h2>
-        <div className="mt-8 grid grid-cols-2 gap-5 sm:gap-8 lg:grid-cols-3">
-          {ugc.flipkart.map((f) => (
-            <UgcVideo key={f.id} {...f} role={ugc.role} />
-          ))}
-        </div>
-
         <h2 className="mt-20 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">More films</h2>
         <div className="mt-8 grid grid-cols-2 gap-5 sm:gap-8 lg:grid-cols-3">
           {rest.map((f) => (
             <UgcVideo key={f.id} {...f} role={ugc.role} />
+          ))}
+        </div>
+
+        <h2 className="mt-20 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Flipkart & Patanwala</h2>
+        <p className="mt-2 text-white/70">Patanwala reels open on Instagram.</p>
+        <div className="mt-8 grid justify-items-center gap-8 sm:grid-cols-2 sm:justify-items-start lg:grid-cols-3">
+          {ugc.flipkart.map((f) => (
+            <div key={f.id} className="w-full max-w-[320px]">
+              <UgcVideo {...f} role={ugc.role} />
+            </div>
+          ))}
+          {ugc.made.map((r) => (
+            <IgReel key={r.id} {...r} role="Shot & edited by me" />
           ))}
         </div>
       </main>
