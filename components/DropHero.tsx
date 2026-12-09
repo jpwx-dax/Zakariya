@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type Matter from "matter-js";
-import { asset, site, work } from "@/lib/data";
+import { asset, site, tiles, type Tile } from "@/lib/data";
 import { isMuted, pop, setMuted, thud, unlock, whoosh } from "@/lib/sound";
 
 /*
@@ -282,7 +282,7 @@ export default function DropHero() {
         </p>
         <div className="relative mt-4 h-44"><Intro still /></div>
         <div className="mt-8 grid grid-cols-2 gap-3">
-          {work.map((c, i) => (
+          {tiles.map((c, i) => (
             <Card key={c.slug} c={c} i={i} />
           ))}
         </div>
@@ -309,7 +309,7 @@ export default function DropHero() {
           {l}
         </div>
       ))}
-      {work.map((c, i) => (
+      {tiles.map((c, i) => (
         <Card
           key={c.slug}
           c={c}
@@ -377,16 +377,16 @@ function Card({
   floating,
   onClick,
 }: {
-  c: (typeof work)[number];
+  c: Tile;
   i: number;
   floating?: boolean;
   onClick?: (e: React.MouseEvent) => void;
 }) {
   return (
     <Link
-      href={`/work/${c.slug}`}
+      href={c.href}
       data-card={floating ? "" : undefined}
-      data-href={`/work/${c.slug}`}
+      data-href={c.href}
       onClick={onClick}
       draggable={false}
       className={`${

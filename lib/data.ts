@@ -233,3 +233,23 @@ export const education = [
   { title: "B.Com, Business", place: "K V Pendharkar College", year: "2018 – 2021" },
   { title: "HSC, Commerce", place: "R.D. & S.H. National College", year: "2016 – 2018" },
 ];
+
+// Cards on the home page and lines in the work list. Case studies plus the UGC page.
+export type Tile = { slug: string; brand: string; kind: string; card: string; href: string };
+export const tiles: Tile[] = [
+  ...work.map((c) => ({ slug: c.slug, brand: c.brand, kind: c.kind, card: c.card, href: `/work/${c.slug}` })),
+  { slug: "ugc", brand: "UGC & On Camera", kind: "Model and UGC creator", card: "#FF9F6B", href: "/ugc/" },
+];
+
+// Brand films on the UGC page. Each id is a public Google Drive video.
+export const ugc = {
+  title: "On camera",
+  intro: "I model and create UGC for brands: restaurant films, product reels and everyday content that feels real.",
+  role: "Model & UGC creator",
+  films: [
+    { id: "1eaCD1UFmTUVAzBNoK-q4g-NCL_u4g62B", brand: "Amadeo", label: "Brand film" },
+    { id: "1eVmLcojbQ7w9684SdwKUmqj8bexk5em_", brand: "Restaurant campaign", label: "Dining experience" },
+    { id: "1qL55ra1oAx7z3ydkxeIP_MupEbvHZDpz", brand: "Restaurant campaign", label: "Date night" },
+    { id: "1VOrBDvdOlHHiZRB2krFHN0wsPeSDLQMw", brand: "Amadeo", label: "Brand film" },
+  ],
+};

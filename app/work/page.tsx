@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { work } from "@/lib/data";
+import { tiles } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -21,10 +21,10 @@ export default function WorkPage() {
 
         <section className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 sm:pb-20">
           <ol className="border-t-2 border-white/25">
-            {work.map((c, i) => (
+            {tiles.map((c, i) => (
               <li key={c.slug} className="border-b-2 border-white/25">
                 <Link
-                  href={`/work/${c.slug}`}
+                  href={c.href}
                   className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-6 sm:grid-cols-[3rem_1fr_auto]"
                 >
                   <span className="text-sm text-white/60">{String(i + 1).padStart(2, "0")}</span>
