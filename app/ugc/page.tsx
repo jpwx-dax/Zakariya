@@ -37,13 +37,16 @@ export default function UgcPage() {
           ))}
         </div>
 
-        <h2 className="mt-20 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Flipkart & Patanwala</h2>
-        <p className="mt-2 text-white/70">Patanwala reels open on Instagram.</p>
+        <h2 className="mt-20 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Brand reels</h2>
+        <p className="mt-2 text-white/70">Instagram reels open on Instagram.</p>
         <div className="mt-8 grid justify-items-center gap-8 sm:grid-cols-2 sm:justify-items-start lg:grid-cols-3">
           {ugc.flipkart.map((f) => (
             <div key={f.id} className="w-full max-w-[320px]">
               <UgcVideo {...f} role={ugc.role} />
             </div>
+          ))}
+          {ugc.onCam.map((r) => (
+            <IgReel key={r.id} {...r} role={ugc.role} />
           ))}
           {ugc.made.map((r) => (
             <IgReel key={r.id} {...r} role="Shot & edited by me" />

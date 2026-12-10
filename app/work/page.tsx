@@ -35,7 +35,7 @@ export default function WorkPage() {
             <span className="min-w-0">
               <span className="block text-xs font-bold uppercase tracking-wider">UGC &amp; On Camera</span>
               <span className="mt-1 block font-display text-2xl font-extrabold leading-tight tracking-tight">Brand films &amp; reels</span>
-              <span className="mt-1 block text-sm text-ink/75">Amadeo, Flipkart, Patanwala</span>
+              <span className="mt-1 block text-sm text-ink/75">Amadeo, Flipkart, Physio Mee, Patanwala</span>
             </span>
             <span className="ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-ink bg-white shadow-[3px_3px_0_#14141A]">↗</span>
           </Link>
