@@ -263,6 +263,10 @@ export const ugc = {
     { id: "1qL55ra1oAx7z3ydkxeIP_MupEbvHZDpz", brand: "Restaurant campaign", label: "Date night" },
   ],
   // Reels Zakariya shot and edited himself, shown from Instagram.
+  // Instagram reels with Zakariya on camera (not shot or planned by him).
+  onCam: [
+    { id: "Dbp2AtVqMa-", brand: "Physio Mee", label: "Scapular strength", badge: "999 likes" },
+  ],
   made: [
     { id: "Ch9yHjnjemH", brand: "Patanwala", label: "How paneer is made", badge: "3.3K likes" },
     { id: "ChkM03XIkox", brand: "Patanwala", label: "Outlet sneak peek" },
