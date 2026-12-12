@@ -16,7 +16,7 @@ export const site = {
   phoneHref: "+918828485298",
   location: "Mumbai, India",
   linkedin: "https://www.linkedin.com/in/zakariya-sayed-8b61941b2/",
-  url: "https://jpwx-dax.github.io/Zakariya/",
+  url: "https://zakariya-sayed-portfolio.netlify.app/",
   cv: "/Zakariya-Sayed-CV.pdf",
   // Drop a square photo at public/photo.jpg and set this to "/photo.jpg".
   photo: "" as string,

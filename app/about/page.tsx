@@ -5,7 +5,7 @@ import { asset, education, experience, site, skills } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About",
-  alternates: { canonical: "https://jpwx-dax.github.io/Zakariya/about/" },
+  alternates: { canonical: "https://zakariya-sayed-portfolio.netlify.app/about/" },
   description: "Zakariya Sayed, marketing manager in Mumbai. Brand, content, digital and the operations behind them.",
 };
 

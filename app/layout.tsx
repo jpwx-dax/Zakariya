@@ -6,7 +6,7 @@ import "@fontsource/fraunces/400-italic.css";
 import "./globals.css";
 import { site } from "@/lib/data";
 
-const siteUrl = "https://jpwx-dax.github.io/Zakariya";
+const siteUrl = "https://zakariya-sayed-portfolio.netlify.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -37,11 +37,11 @@ export const metadata: Metadata = {
     siteName: "Zakariya Sayed",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "https://jpwx-dax.github.io/Zakariya/og.png", width: 1200, height: 630, alt: "Zakariya Sayed, Marketing Manager" }],
+    images: [{ url: "https://zakariya-sayed-portfolio.netlify.app/og.png", width: 1200, height: 630, alt: "Zakariya Sayed, Marketing Manager" }],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["https://jpwx-dax.github.io/Zakariya/og.png"],
+    images: ["https://zakariya-sayed-portfolio.netlify.app/og.png"],
     title: "Zakariya Sayed — Marketing Manager",
     description:
       "Case studies from Army Industries, Spykar, Inverness and more.",

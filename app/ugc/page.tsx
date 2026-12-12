@@ -8,7 +8,7 @@ import { ugc } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "UGC & On Camera",
-  alternates: { canonical: "https://jpwx-dax.github.io/Zakariya/ugc/" },
+  alternates: { canonical: "https://zakariya-sayed-portfolio.netlify.app/ugc/" },
   description: "Brand films and UGC with Zakariya Sayed on camera.",
 };
 

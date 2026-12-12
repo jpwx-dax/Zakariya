@@ -3,7 +3,7 @@ import Nav from "@/components/Nav";
 import DropHero from "@/components/DropHero";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "https://jpwx-dax.github.io/Zakariya/" },
+  alternates: { canonical: "https://zakariya-sayed-portfolio.netlify.app/" },
 };
 
 // One screen, no scrolling: just the name and the cards. Work, About and

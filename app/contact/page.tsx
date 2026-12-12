@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Contact",
-  alternates: { canonical: "https://jpwx-dax.github.io/Zakariya/contact/" },
+  alternates: { canonical: "https://zakariya-sayed-portfolio.netlify.app/contact/" },
   description: "Email, phone, LinkedIn and CV for Zakariya Sayed, marketing manager in Mumbai.",
 };
 

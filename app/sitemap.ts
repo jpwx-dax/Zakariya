@@ -4,7 +4,7 @@ import { work } from "@/lib/data";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://jpwx-dax.github.io/Zakariya";
+  const base = "https://zakariya-sayed-portfolio.netlify.app";
   return [
     { url: `${base}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${base}/work/`, changeFrequency: "monthly", priority: 0.9 },

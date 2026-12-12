@@ -17,5 +17,5 @@ npm run dev
 
 ## Publish
 
-Pushing to `main` builds and deploys to GitHub Pages automatically (`.github/workflows/deploy-pages.yml`).
-Live at https://jpwx-dax.github.io/Zakariya/
+Hosted on Netlify at https://zakariya-sayed-portfolio.netlify.app (build settings in `netlify.toml`).
+Once the repo is linked in Netlify, every push to the production branch builds and deploys automatically.

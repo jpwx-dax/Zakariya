@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const c = getCase(params.slug);
   if (!c) return {};
-  return { title: `${c.brand}: ${c.title}`, description: c.challenge, alternates: { canonical: `https://jpwx-dax.github.io/Zakariya/work/${c.slug}/` } };
+  return { title: `${c.brand}: ${c.title}`, description: c.challenge, alternates: { canonical: `https://zakariya-sayed-portfolio.netlify.app/work/${c.slug}/` } };
 }
 
 const box = "rounded-3xl border-[3px] border-ink p-6 text-ink shadow-[6px_6px_0_#14141A] sm:p-8";

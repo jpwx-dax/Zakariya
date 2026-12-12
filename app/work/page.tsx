@@ -6,7 +6,7 @@ import { tiles, ugc } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Work",
-  alternates: { canonical: "https://jpwx-dax.github.io/Zakariya/work/" },
+  alternates: { canonical: "https://zakariya-sayed-portfolio.netlify.app/work/" },
   description: "Case studies: Army Industries and Pepperfry, Inverness, Patanwala, Spykar and Hanan Jafry.",
 };
 
